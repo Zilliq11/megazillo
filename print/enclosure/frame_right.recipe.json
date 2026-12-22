@@ -1,5 +1,5 @@
 {
- "description": "Frame side piece frame_right (C shape, 155 x 182 x 48). Fusion design megazillo v25 (frame cuts at x = +-96), STL from design/fusion/scripts/frame_split.py (export_print). Front face on the bed as the flute coupon (flutes, lip, tongues printed without support), 5 mm brim, khaki PETG (head 2, colour set here). Supports only where enforced: tree supports under the side interface of the flank (top of the plate rebate, 138 mm bridge, and of the side window, 126 mm), none in the acrylic slot (4.4 mm overhang, printed without support on the coupon). Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
+ "description": "Frame side piece frame_right (C shape, 155 x 182 x 48). Fusion design megazillo v25 (frame cuts at x = +-96), parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the frame of its component, the model frame here. Front face on the bed as the flute coupon (flutes, lip, tongues printed without support), 5 mm brim, khaki PETG (head 2, colour set here). Supports only where enforced: tree supports under the side interface of the flank (top of the plate rebate, 138 mm bridge, and of the side window, 126 mm), none in the acrylic slot (4.4 mm overhang, printed without support on the coupon). Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
  "template": "u1-petg",
  "colours": {
   "2": "#6B7A33"
@@ -16,7 +16,7 @@
    },
    "parts": [
     {
-     "stl": "frame_right.stl"
+     "stl": "frame_right.3mf"
     }
    ],
    "enforcers": [

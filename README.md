@@ -109,7 +109,7 @@ flowchart LR
   B -->|export_mockup.py| G["megazillo.glb"]
   G -->|GitHub Actions| P["3D page<br/>GitHub Pages"]
   B -->|render_readme.py| R["README renders"]
-  F -->|STL| S["print recipes"] -->|impression-3d| M["3MF for the U1"]
+  F -->|3MF| S["print recipes"] -->|impression-3d| M["3MF for the U1"]
 ```
 
 Power wiring (star distribution, one WAGO 221-415 per polarity):

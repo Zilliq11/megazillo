@@ -4,6 +4,10 @@
 # connector, the fuse holder and their hardware: it is shown or hidden as a whole, instead of side_plate_lp16, which
 # is kept (hidden) for a build without the fuse.
 #
+# Two variants of the same shape, one component each (VARIANTS), differing only by the position of the shape along
+# the plate: side_plate_lp16_fuse, centred (upper foot at 38); side_plate_lp16_fuse_low (2026-12-18), against the
+# plate end on the connector side, i.e. the bottom edge with the connector looking down. Only one is shown.
+#
 # Outline, seated part, rails and the 4 interface screws come from the generic plate parameters (side_plates.py),
 # read at build time. The shape dimensions are at the top of this file, not in the design parameters: to change
 # them, delete the component and run build() again. Plate frame of side_plates.py: flat on XY, origin at the centre
@@ -12,10 +16,10 @@
 #
 # Profile: s along the LP-16 face from its upper foot, t below that face.
 #
-# build(ctx): plate, LP-16 with 4 inserts and 4 FHCS M3x12, fuse holder, joint on the right flank; hides
-#             side_plate_lp16. fins(ctx, name): slots of the left plate on the flat parts of this plate or of
-#             side_plate_lp16. check(ctx): read only,
-#             interferences and gaps (as check_side_plates.py).
+# build(ctx, name): plate, LP-16 with 4 inserts and 4 FHCS M3x12, fuse holder, joint on the right flank; hides
+#             side_plate_lp16 and the other variant. fins(ctx, name): slots of the left plate on the flat parts of a
+#             fuse plate or of side_plate_lp16. check(ctx, name): read only, interferences and gaps (as
+#             check_side_plates.py).
 import adsk.core, adsk.fusion, math, os
 
 SP = os.path.join(os.path.dirname(__file__), 'side_plates.py')
@@ -25,8 +29,11 @@ V3 = adsk.core.Vector3D.create
 JG = adsk.fusion.JointGeometry
 NAME = 'side_plate_lp16_fuse'
 
+# upper foot of the LP-16 face above the plate centre (Claudemetre: 34.4), per variant. Centred: 38. Low: plate_h / 2
+# - plate_screw_m - cb_d / 2 - 1 = 64, 1 mm between the foot and the interface screw counterbores (as boss_foot).
+VARIANTS = {'side_plate_lp16_fuse': 38.0, 'side_plate_lp16_fuse_low': 64.0}
 ANGLE = 45.0            # axes above the horizontal (plate frame)
-FOOT = 38.0             # upper foot of the LP-16 face above the plate centre (Claudemetre: 34.4); shape centred
+FOOT = VARIANTS[NAME]
 FACE = 34.0             # length of the LP-16 face: 1.75 margin under the flange, as on the sides
 LP_S = 18.0             # LP-16 centre along the face
 STEP = 20.0             # fuse face below the LP-16 face
@@ -37,6 +44,13 @@ R_GROOVE, LIP = 10.0, 2.5                       # the groove stops under the LP-
 NUT, NUT_DEPTH = 15.3, 3.5                      # 15 across flats; washers 1 + nut 2.5
 WALL_FACE, WALL_STEP, WALL_FUSE = 6.0, 4.5, 4.0
 COLLAR = 10.0           # from the model zero to the back of the collar
+
+
+def use(name):
+    """Select the variant built, checked or finned: component name and position of the shape."""
+    global NAME, FOOT
+    assert name in VARIANTS, name
+    NAME, FOOT = name, VARIANTS[name]
 
 
 def axes_local():
@@ -310,7 +324,8 @@ def hardware(occ, comp, body, lp, n):
         bind(occ, comp, model_file('screw_FHCS_M3x12'), e, n, 'fuse_plate_screw_%d' % (i + 1), appearance('black_oxide'), '-0.2 mm')
 
 
-def build(ctx):
+def build(ctx, name=NAME):
+    use(name)
     check_doc()
     d = design()
     root = d.rootComponent
@@ -338,15 +353,17 @@ def build(ctx):
     j = root.joints.add(ji)
     j.name = NAME + '_right'
     j.angle.expression = 'lp16_turn'
-    for o in occurrences_of('side_plate_lp16'):
-        o.isLightBulbOn = False
+    for other in ['side_plate_lp16'] + [v for v in VARIANTS if v != NAME]:
+        for o in occurrences_of(other):
+            o.isLightBulbOn = False
     b = comp.bRepBodies.item(0)
     print(NAME, bbox_mm(b), 'faces', b.faces.count, 'volume mm3', round(b.volume * 1000), 'bodies', comp.bRepBodies.count,
           'LP-16', pose_lp, 'fuse', pose_f, 'parts', comp.occurrences.count, 'warnings', unhealthy())
 
 
-def check(ctx):
+def check(ctx, name=NAME):
     """Read only: interferences of the plate, its parts and the frame, between groups; minimum gaps to the frame."""
+    use(name)
     app_ = adsk.core.Application.get()
     d = design()
     root = d.rootComponent
@@ -368,7 +385,7 @@ def check(ctx):
             zone.combine(b.boundingBox)
     for o in root.allOccurrences:
         top = o.fullPathName.split('+')[0]
-        if top.split(':')[0] in ('frame', NAME, 'side_plate', 'side_plate_lp16') or not o.isVisible:
+        if top.split(':')[0] in ('frame', 'side_plate', 'side_plate_lp16') + tuple(VARIANTS) or not o.isVisible:
             continue
         for b in o.bRepBodies:
             if zone.intersects(b.boundingBox):
@@ -399,13 +416,13 @@ def check(ctx):
     gaps = {}
     for g in ('plate', 'lp16', 'fuse', 'screws'):
         gaps['frame-' + g] = round(min(mm.measureMinimumDistance(f, b).value for f in groups['frame'] for b in groups[g]) * 10, 2)
-    print('lp16_turn', d.userParameters.itemByName('lp16_turn').expression, 'groups',
+    print(NAME, 'lp16_turn', d.userParameters.itemByName('lp16_turn').expression, 'groups',
           {g: len(v) for g, v in groups.items()}, 'interference mm3', out, 'min gaps mm', gaps)
 
 
 def fins(ctx, name=NAME):
     """Fins of the generic plate (relief.py: fin_l x fin_w, fin_d deep, at fin_pitch, fin_n centred) on the flat parts
-    of an LP-16 plate (name: side_plate_lp16_fuse or side_plate_lp16), at the same heights as on the left plate: only
+    of an LP-16 plate (name: a fuse plate variant or side_plate_lp16), at the same heights as on the left plate: only
     the slots whose area (plus 1 mm) is flat rail face, outside the boss, its hollow and the tube. Plate frame, so
     before the lp16_turn of the joint."""
     check_doc()

@@ -13,17 +13,14 @@
 #   (<repo>: this repository as Windows sees it, e.g. its \\wsl.localhost\... path)
 #   ns = {'__file__': p, '__name__': 'wall_feet'}; exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), ns)
 #   ns['build'](None)    # the 6 feet
-#   ns['export'](None)   # STL of one foot in %TEMP%\megazillo\export\wall_feet (print: print/enclosure/wall_feet.3mf, 6 copies)
+#   ns['export'](None)   # one foot (3MF written by Fusion) in %TEMP%\megazillo\export\wall_feet (print: print/enclosure/wall_feet.3mf, 6 copies)
 # Gluing aids, built in "megazillo-test-coupons" (not in the enclosure design, so not in the mockup):
-#   ns['tools'](None)    # centring pin (corner feet) and jig (middle feet), STL in the same export folder
+#   ns['tools'](None)    # centring pin (corner feet) and jig (middle feet), 3MF in the same export folder
+#   ns['export_tools'](None)   # the same files from the tools already built (no rebuild)
 import adsk.core, adsk.fusion, os
 
 LIB = os.path.join(os.path.dirname(__file__), 'lib.py')
 exec(compile(open(LIB, encoding='utf-8').read(), LIB, 'exec'))
-FC = os.path.join(os.path.dirname(__file__), 'fit_coupons.py')
-_fc = {'__file__': FC, '__name__': 'fit_coupons_lib'}
-exec(compile(open(FC, encoding='utf-8').read(), FC, 'exec'), _fc)
-write_stl = _fc['write_stl']
 
 COMP = 'wall_feet'
 PARAMS = [
@@ -111,11 +108,8 @@ def export(ctx):
     out = os.path.join(os.environ['TEMP'], 'megazillo', 'export', 'wall_feet')
     os.makedirs(out, exist_ok=True)
     body = [b for b in occurrences_of(COMP)[0].component.bRepBodies if b.name == 'wall_foot_1'][0]
-    mc = body.meshManager.createMeshCalculator()
-    mc.setQuality(adsk.fusion.TriangleMeshQualityOptions.HighQualityTriangleMesh)
-    m = mc.calculate()
-    write_stl(os.path.join(out, 'wall_foot.stl'), m.nodeCoordinatesAsDouble, m.nodeIndices, 'megazillo wall_foot (mm)')
-    print(out, m.triangleCount, round(body.volume * 1000, 1))
+    export_3mf(body, os.path.join(out, 'wall_foot.3mf'))
+    print(out, round(body.volume * 1000, 1))
 
 
 # Gluing aids (2026-12-11). Corner feet: a centring pin through the bore of the foot into the panel screw well under
@@ -169,13 +163,21 @@ def tools(ctx):
     bf.finishEdit()
     for b, name in zip(comp.bRepBodies, ('wall_foot_pin', 'wall_foot_jig')):
         b.name = name
+    export_tools(ctx)
+
+
+def export_tools(ctx):
+    """3MF (written by Fusion) of the gluing aids already built by tools, in the frame of their component (identity)."""
+    app = adsk.core.Application.get()
+    assert app.activeDocument.name.startswith('megazillo-test-coupons'), app.activeDocument.name
+    d = adsk.fusion.Design.cast(app.activeProduct)
+    occ = [o for o in d.rootComponent.occurrences if o.component.name == TOOLS_COMP]
+    assert len(occ) == 1, 'run tools first'
+    comp = occ[0].component
     out = os.path.join(os.environ['TEMP'], 'megazillo', 'export', 'wall_feet')
     os.makedirs(out, exist_ok=True)
     res = []
     for b in comp.bRepBodies:
-        mc = b.meshManager.createMeshCalculator()
-        mc.setQuality(adsk.fusion.TriangleMeshQualityOptions.HighQualityTriangleMesh)
-        mesh = mc.calculate()
-        write_stl(os.path.join(out, b.name + '.stl'), mesh.nodeCoordinatesAsDouble, mesh.nodeIndices, 'megazillo ' + b.name + ' (mm)')
-        res.append((b.name, mesh.triangleCount, round(b.volume * 1000, 1)))
+        export_3mf(b, os.path.join(out, b.name + '.3mf'))
+        res.append((b.name, round(b.volume * 1000, 1)))
     print('tools', res, 'in', out)

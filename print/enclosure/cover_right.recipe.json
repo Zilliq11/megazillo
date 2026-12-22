@@ -1,5 +1,5 @@
 {
- "description": "Back cover right piece (2 panels of the right column, wall keyhole, 2 WAGO 221-415 holders stacked vertically at x 188 to 214, sunk 3.35 into the cover (WAGO floor flush with its inner face, 2026-12-12), wire entries towards -x (2026-12-11: clear of the power plug of the bottom right panel), mount of the Waveshare kit's 8 ohm 5 W speaker: window through the cover (square notches tangent to the columns, as on the coupon that fits, 2026-12-12), membrane face flush with the back, 4 columns 8.5 x 5.5 at 36 x 91 with 4.5 holes and 9 countersinks for FHC M4 x 20, M4 nuts on the ears), Fusion design megazillo v37, STL from design/fusion/scripts/frame_split.py (export_print). Outer face on the bed: panel screw wells, supports, speaker columns and other columns grow from it; only overhangs are the well floors (1.5 mm ring), the WAGO holders (under 45 deg) and the speaker countersinks (45 deg), no support. Black PETG (head 4) and the process settings the maintainer had saved in Snorca on the v29 file (gyroid, no brim, no prime tower, bridges). No vents yet (to be designed). No filament profile.",
+ "description": "Back cover right piece (2 panels of the right column, wall keyhole, 2 WAGO 221-415 holders stacked vertically at x 188 to 214, sunk 3.35 into the cover (WAGO floor flush with its inner face, 2026-12-12), wire entries towards -x (2026-12-11: clear of the power plug of the bottom right panel), mount of the Waveshare kit's 8 ohm 5 W speaker: window through the cover (square notches tangent to the columns, as on the coupon that fits, 2026-12-12), membrane face flush with the back, 4 columns 8.5 x 5.5 at 36 x 91 with 4.5 holes and 9 countersinks for FHC M4 x 20, M4 nuts on the ears), Fusion design megazillo v37, parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the frame of its component, the model frame here. Outer face on the bed: panel screw wells, supports, speaker columns and other columns grow from it; only overhangs are the well floors (1.5 mm ring), the WAGO holders (under 45 deg) and the speaker countersinks (45 deg), no support. Black PETG (head 4) and the process settings the maintainer had saved in Snorca on the v29 file (gyroid, no brim, no prime tower, bridges). No vents yet (to be designed). No filament profile.",
  "template": "u1-petg",
  "colours": {
   "4": "#000000"
@@ -23,7 +23,7 @@
    "down": "+y",
    "parts": [
     {
-     "stl": "cover_right.stl"
+     "stl": "cover_right.3mf"
     }
    ]
   }

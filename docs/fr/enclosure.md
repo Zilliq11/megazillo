@@ -237,7 +237,7 @@ réimprimer sur le fond (`wall_feet.py`, composant `wall_feet`, paramètres `foo
 - Un patin plein couvre le puits : le percer au centre (emporte-pièce de 6 ou 7) ou le décoller pour sortir la vis du
   panneau.
 - Les vis murales des trous de serrure doivent sortir du mur de la hauteur des pieds (et des patins).
-- Imprimés base large sur le plateau, sans support (`print/enclosure/wall_feet.3mf`, 6 pieds : 7,6 g, 18 min).
+- Imprimés base large sur le plateau, sans support (`print/enclosure/wall_feet.3mf`, 6 pieds et les aides au collage : 18 g, 40 min).
 
 ### Trous de serrure
 
@@ -254,7 +254,7 @@ côtés, et toute plaque partant de la plaque générique s'y monte.
 | Position | centrée sur la partie plate du flanc : y de 10,5 à 42,5 | `side_y` = 26,5 |
 | Vis | 4 CHC M3 × 6 dans des lamages Ø 6 × 2, à 4 des bords | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plaque `side_plate_lp16` (flanc droit) | même plaque, avec au milieu le bossage compact du Claudemètre (86 de long) ; face inclinée de 33 à 30°, crête à 17,5 du flanc | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
-| Ailettes de la plaque générique | 19 fentes de 26 × 3, 1,5 de profondeur (il reste 2,5), pas de 6, centrées entre les vis ; sur les plaques LP-16, les mêmes fentes là où la face est plate (`fins` de `side_plate_fuse.py`) : 6 sur la plaque à fusible (de ±42 à ±54 du centre), 10 sur la plaque sans fusible (−54 à −42 et 18 à 54, repère de la plaque) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
+| Ailettes de la plaque générique | 19 fentes de 26 × 3, 1,5 de profondeur (il reste 2,5), pas de 6, centrées entre les vis ; sur les plaques LP-16, les mêmes fentes là où la face est plate (`fins` de `side_plate_fuse.py`) : 6 sur la plaque à fusible centrée (de ±42 à ±54 du centre), 7 sur la basse (de −54 à −18), 10 sur la plaque sans fusible (−54 à −42 et 18 à 54, repère de la plaque) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | Embase LP-16 | alésage Ø 16,5 ; 4 vis à 20 d'entraxe sur inserts M3 de 5 de profondeur ; **connecteur vers le bas** (180°), retournable vers le haut avec la même pièce | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 Le modèle porte une LP-16 **2 pôles** : la 4 pôles prévue a le même extérieur. Ses vis sont fournies avec l'embase
@@ -270,18 +270,22 @@ inserts. L'embase reste à 4,6 du cadre, et la pointe des vis à 0,8.
 Reprise de la plaque à fusible du Claudemètre (`plaque_bossage_fusible`, forme « Gorge ») : l'embase LP-16 et un
 porte-fusible de panneau 5 × 20 (`docs/fr/hardware/fuse-holder-5x20/specs.md`) sur deux faces en marche, axes
 parallèles à 45°. **Un seul fusible protège l'arrivée des deux paires** (décision du 2026-12-11). Il ne protège pas
-les broches d'une paire si l'autre lâche : la paire restante porte alors tout le courant. C'est la plaque montrée sur
-le flanc droit. `side_plate_lp16`, sans fusible, reste dans le modèle, masquée, pour un montage sans fusible : les
-deux se posent sur la même interface.
+les broches d'une paire si l'autre lâche : la paire restante porte alors tout le courant. `side_plate_lp16`, sans
+fusible, reste dans le modèle, masquée, pour un montage sans fusible : toutes se posent sur la même interface.
 
-Script `side_plate_fuse.py` (`build`, `check`). Les cotes de forme sont en tête du script, pas dans les paramètres du
+Deux variantes de la même forme, un composant chacune, qui ne diffèrent que par la place de la forme le long de la
+plaque : `side_plate_lp16_fuse`, centrée, et `side_plate_lp16_fuse_low` (2026-12-18), descendue de 26 vers le bord du
+bas (connecteur vers le bas), au plus près que permettent les vis d'interface. La basse est montrée sur le flanc
+droit, la centrée est gardée, masquée.
+
+Script `side_plate_fuse.py` (`build`, `check`, `fins`, qui prennent le nom de la variante). Les cotes de forme sont en tête du script, pas dans les paramètres du
 design : pour en changer, supprimer le composant et le reconstruire. Contour, rails, vis d'interface, alésage et
 inserts de la LP-16 viennent des paramètres des autres plaques. La plaque est tournée par `lp16_turn` comme
 `side_plate_lp16` : connecteur vers le bas, fusible au-dessus, capuchon lui aussi vers le bas.
 
 | Élément | Cotes |
 | --- | --- |
-| Face de la LP-16 | 34 de long, 45° ; pied haut à 38 du centre de la plaque (34,4 sur le Claudemètre : forme centrée sur la plaque longue) ; LP-16 à 18 du pied |
+| Face de la LP-16 | 34 de long, 45° ; pied haut à 38 du centre de la plaque (34,4 sur le Claudemètre : forme centrée sur la plaque longue), à 64 sur la variante basse (1 entre le pied et les lamages des vis d'interface) ; LP-16 à 18 du pied |
 | Face du fusible | 20 sous celle de la LP-16 ; axe à 8,5 après la marche, 1 entre la collerette et le bossage |
 | Tube | section en goutte, flancs tangents aux coins du bossage, Ø 22, nez R 8 ; coins du bossage R 4,5, arêtes R 0,5 ; arasé à la face d'appui |
 | Gorge | Ø 20 autour du capuchon, arrêtée à 2,5 sous la face de la LP-16 |
@@ -290,8 +294,8 @@ inserts de la LP-16 viennent des paramètres des autres plaques. La plaque est t
 
 La plaque dépasse de 24,8 du flanc. Contrôle (`check`, connecteur vers le bas) : seuls restent les recouvrements
 attendus, les 4 inserts de la plaque dans leurs logements (81,8 mm³, comme les 4 du flanc du cadre). Rien ne touche
-les dalles, le contrôleur, le fond ni la visserie. Écarts au cadre : LP-16 5,5, porte-fusible 9,5, vis de la LP-16
-3,1. À confirmer sur une pièce imprimée, comme sur le Claudemètre : filet (Ø 11 sur le modèle, ou M12), écrou et
+les dalles, le contrôleur, le fond ni la visserie. Écarts au cadre : LP-16 5,5 (4,35 sur la variante basse),
+porte-fusible 9,5, vis de la LP-16 3,1. À confirmer sur une pièce imprimée, comme sur le Claudemètre : filet (Ø 11 sur le modèle, ou M12), écrou et
 tenue du tube.
 
 ## 7. Contrôleur et câblage
@@ -371,10 +375,10 @@ Tout est en PETG. Couleurs du modèle : cadre et plaque LP-16 kaki, fond, plaque
 
 | Pièce | Nombre | Fichier d'impression |
 | --- | --- | --- |
-| Côtés du cadre | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 89 g, 2 × 3 h 38) |
-| Barres du cadre, clés, plaque gauche | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (61 g kaki + 18 g noir, 2 h 54) |
-| Fond, 3 pièces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (90 g, 86 g, 95 g ; 2 h 55, 2 h 50, 3 h 09), sans aérations pour l'instant |
-| Plaque LP-16, avec fusible (`side_plate_lp16_fuse`) ou sans (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` (21 g, 57 min) ; sans fusible : STL exporté, pas encore de 3MF |
+| Côtés du cadre | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 87 g, 2 × 3 h 40) |
+| Barres du cadre, clés, plaque gauche | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (74 g kaki + 18 g noir, 3 h 28) |
+| Fond, 3 pièces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (89 g, 86 g, 84 g ; 3 h 05, 3 h 00, 3 h 10), sans aérations pour l'instant |
+| Plaque LP-16, avec fusible (`side_plate_lp16_fuse`, centrée, ou `side_plate_lp16_fuse_low`) ou sans (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` ou `side_plate_lp16_fuse_low.3mf` (21 g, 56 et 57 min) ; sans fusible : exportée, pas encore de 3MF |
 | Barrettes de liaison | 10 + 2 de rechange | `print/fit-coupons/links_final.3mf` (8,8 g, 29 min) |
 | Patron de perçage | 3 | `print/fit-coupons/wall_template_*.3mf` (3 × 12 g, 3 × 23 min) |
 
@@ -411,8 +415,8 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
   logements (Ø 5 dans Ø 4,3), l'anneau des inserts de la LP-16, et les écarts du modèle Adafruit (§ 4).
 - Aucune fonction en erreur dans la chronologie.
 - Logements d'inserts : fond fermé ou épaulement, parois d'au moins 1,6 (24 logements sondés).
-- Plaques de flanc dans les deux sens de l'embase (`check_side_plates.py`) ; plaque à fusible, connecteur vers le
-  bas (`side_plate_fuse.py`, `check`).
+- Plaques de flanc dans les deux sens de l'embase (`check_side_plates.py`) ; plaques à fusible, centrée et basse,
+  connecteur vers le bas (`side_plate_fuse.py`, `check`).
 - Chemin des têtes de vis murales libre.
 - Cannelures et ailettes (`relief.py`, `probe`) : profondeurs sondées aux cannelures, aux méplats, aux coupes et
   au-delà de `flute_x_max` ; `flute_d`, `flute_pitch` et `fin_n` changés puis remis, le modèle suit.
@@ -423,7 +427,7 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 | --- | --- |
 | `lib.py` | fonctions communes (paramètres, esquisses, extrusions, couleurs), reprises du Claudemètre |
 | `frame.py` | cadre d'un seul tenant : boîte, fenêtre, rainure, logement, cavité, interface de flanc |
-| `frame_split.py` | coupe du cadre en 4 pièces, languettes, clés, rainures en V ; export STL de l'assemblage et des pièces à imprimer (`export_print`) |
+| `frame_split.py` | coupe du cadre en 4 pièces, languettes, clés, rainures en V ; export STL de l'assemblage, export 3MF (écrit par Fusion) des pièces à imprimer (`export_print`) |
 | `side_plates.py`, `check_side_plates.py` | plaques de flanc, embase LP-16, contrôle |
 | `side_plate_fuse.py` | plaque LP-16 avec porte-fusible (reprise du Claudemètre), contrôle |
 | `front_stack.py` | acrylique, dalles (modèle Adafruit 5036), contrôleur |

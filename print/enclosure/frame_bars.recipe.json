@@ -1,5 +1,5 @@
 {
- "description": "Frame top and bottom bars (199.7 x 15.3 x 48, tongues at both ends), front face on the bed with a 5 mm brim, khaki PETG (head 2, colour set here); the 4 dovetail keys (key_fit -0.05 from the flute coupon, key 6) and the left side plate (fins, inner face on the bed) in black PETG (head 3). Fusion design megazillo v25 (frame cuts at x = +-96), STL from design/fusion/scripts/frame_split.py (export_print). No support. Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
+ "description": "Frame top and bottom bars (199.7 x 15.3 x 48, tongues at both ends), front face on the bed with a 5 mm brim, khaki PETG (head 2, colour set here); the 4 dovetail keys (key_fit -0.05 from the flute coupon, key 6) and the left side plate (fins, inner face on the bed) in black PETG (head 3). Fusion design megazillo v25 (frame cuts at x = +-96), parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the frame of their component: the model frame for the bars and keys, the plate frame of side_plates.py for the left plate. No support. Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
  "template": "u1-petg",
  "colours": {
   "2": "#6B7A33"
@@ -15,7 +15,7 @@
    },
    "parts": [
     {
-     "stl": "frame_top.stl"
+     "stl": "frame_top.3mf"
     }
    ],
    "modifiers": [
@@ -71,7 +71,7 @@
    },
    "parts": [
     {
-     "stl": "frame_bottom.stl"
+     "stl": "frame_bottom.3mf"
     }
    ],
    "modifiers": [
@@ -120,12 +120,13 @@
   {
    "name": "side_plate_left",
    "filament": 3,
-   "down": "+x",
+   "down": "-z",
    "parts": [
     {
-     "stl": "side_plate_left.stl"
+     "stl": "side_plate_left.3mf"
     }
-   ]
+   ],
+   "turn": 90
   },
   {
    "name": "key_1",
@@ -133,7 +134,7 @@
    "down": "-y",
    "parts": [
     {
-     "stl": "key_1.stl"
+     "stl": "key_1.3mf"
     }
    ]
   },
@@ -143,7 +144,7 @@
    "down": "-y",
    "parts": [
     {
-     "stl": "key_2.stl"
+     "stl": "key_2.3mf"
     }
    ]
   },
@@ -153,7 +154,7 @@
    "down": "-y",
    "parts": [
     {
-     "stl": "key_3.stl"
+     "stl": "key_3.3mf"
     }
    ]
   },
@@ -163,7 +164,7 @@
    "down": "-y",
    "parts": [
     {
-     "stl": "key_4.stl"
+     "stl": "key_4.3mf"
     }
    ]
   }

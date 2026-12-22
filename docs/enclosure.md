@@ -236,7 +236,7 @@ air behind the speaker, and carry optional self-adhesive pads. Separate parts, n
 
 - A solid pad covers the bore: punch it at the centre (6 or 7 mm punch) or peel it off to take out the panel screw.
 - The wall screws of the keyholes must stand out of the wall by the height of the feet (and pads).
-- Printed wide base down, no support (`print/enclosure/wall_feet.3mf`, 6 feet: 7.6 g, 18 min).
+- Printed wide base down, no support (`print/enclosure/wall_feet.3mf`, 6 feet and the gluing aids: 18 g, 40 min).
 
 ### Keyholes
 
@@ -253,7 +253,7 @@ and any plate derived from the generic plate fits on it.
 | Position | centred on the flat part of the side: y from 10.5 to 42.5 | `side_y` = 26.5 |
 | Screws | 4 SHCS M3 × 6 in Ø 6 × 2 counterbores, 4 from the edges | `cb_d`, `cb_p`, `plate_screw_m` |
 | Plate `side_plate_lp16` (right side) | same plate, with the Claudemètre's compact boss in the middle (86 long); face tilted from 33 to 30°, ridge 17.5 from the side | `boss_len`, `boss_face`, `boss_angle`, `boss_sail` |
-| Fins of the generic plate | 19 slots 26 × 3, 1.5 deep (2.5 left), pitch 6, centred between the screws; on the LP-16 plates, the same slots where the face is flat (`fins` of `side_plate_fuse.py`): 6 on the fuse plate (±42 to ±54 from the centre), 10 on the plate without the fuse (−54 to −42 and 18 to 54, plate frame) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
+| Fins of the generic plate | 19 slots 26 × 3, 1.5 deep (2.5 left), pitch 6, centred between the screws; on the LP-16 plates, the same slots where the face is flat (`fins` of `side_plate_fuse.py`): 6 on the centred fuse plate (±42 to ±54 from the centre), 7 on the low one (−54 to −18), 10 on the plate without the fuse (−54 to −42 and 18 to 54, plate frame) | `fin_l`, `fin_w`, `fin_d`, `fin_pitch`, `fin_n` |
 | LP-16 socket | Ø 16.5 bore; 4 screws 20 apart into 5 deep M3 inserts; **connector facing down** (180°), can be turned to face up with the same piece | `lp16_hole`, `lp16_screws`, `insert_p_min`, `lp16_turn` |
 
 The model carries a **2-pole** LP-16: the planned 4-pole one has the same exterior. Its screws come with the socket
@@ -269,17 +269,22 @@ inserts. The socket stays 4.6 from the frame, and the screw tips 0.8.
 Port of the Claudemètre's fuse plate (`plaque_bossage_fusible`, "Gorge" shape): the LP-16 and a 5 × 20 panel fuse
 holder (`docs/hardware/fuse-holder-5x20/specs.md`) on two stepped faces, parallel axes at 45°. **One fuse protects
 the feed of both pairs** (decision of 2026-12-11). It does not protect the pins of a pair if the other one fails: the
-remaining pair then carries the whole current. This is the plate shown on the right side. `side_plate_lp16`, without
-the fuse, stays in the model, hidden, for a build without it: both mount on the same interface.
+remaining pair then carries the whole current. `side_plate_lp16`, without the fuse, stays in the model, hidden, for a
+build without it: all mount on the same interface.
 
-Script `side_plate_fuse.py` (`build`, `check`). The shape dimensions are at the top of the script, not in the
+Two variants of the same shape, one component each, differing only by where the shape sits along the plate:
+`side_plate_lp16_fuse`, centred, and `side_plate_lp16_fuse_low` (2026-12-18), moved 26 towards the bottom edge (with
+the connector facing down), as close to it as the interface screws allow. The low one is shown on the right side, the
+centred one is kept, hidden.
+
+Script `side_plate_fuse.py` (`build`, `check`, `fins`, each taking the variant name). The shape dimensions are at the top of the script, not in the
 design parameters: to change them, delete the component and build it again. Outline, rails, interface screws, LP-16
 bore and inserts come from the parameters of the other plates. The plate is turned by `lp16_turn` like
 `side_plate_lp16`: connector facing down, fuse above it, cap facing down too.
 
 | Item | Dimensions |
 | --- | --- |
-| LP-16 face | 34 long, 45°; upper foot 38 from the plate centre (34.4 on the Claudemètre: shape centred on the long plate); LP-16 18 from the foot |
+| LP-16 face | 34 long, 45°; upper foot 38 from the plate centre (34.4 on the Claudemètre: shape centred on the long plate), 64 on the low variant (1 between the foot and the counterbores of the interface screws); LP-16 18 from the foot |
 | Fuse face | 20 below the LP-16 face; axis 8.5 past the step, 1 between the collar and the boss |
 | Tube | drop-shaped section, sides tangent to the boss corners, Ø 22, nose R 8; boss corners R 4.5, edges R 0.5; flush with the seating face |
 | Groove | Ø 20 around the cap, stopped 2.5 under the LP-16 face |
@@ -288,7 +293,8 @@ bore and inserts come from the parameters of the other plates. The plate is turn
 
 The plate stands 24.8 proud of the side. Check (`check`, connector facing down): the only overlaps are the expected
 ones, the 4 inserts of the plate in their seats (81.8 mm³, like the 4 of the frame side). Nothing touches the panels,
-the controller, the back cover or the hardware. Gaps to the frame: LP-16 5.5, fuse holder 9.5, LP-16 screws 3.1. To
+the controller, the back cover or the hardware. Gaps to the frame: LP-16 5.5 (4.35 on the low variant), fuse holder
+9.5, LP-16 screws 3.1. To
 be confirmed on a printed part, as on the Claudemètre: thread (Ø 11 on the model, or M12), nut and strength of the
 tube.
 
@@ -369,10 +375,10 @@ Everything is in PETG. Model colours: frame and LP-16 plate khaki; back cover, l
 
 | Part | Quantity | Print file |
 | --- | --- | --- |
-| Frame sides | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 89 g, 2 × 3 h 38) |
-| Frame bars, keys, left plate | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (61 g khaki + 18 g black, 2 h 54) |
-| Back cover, 3 pieces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (90 g, 86 g, 95 g; 2 h 55, 2 h 50, 3 h 09), no vents yet |
-| LP-16 plate, with the fuse (`side_plate_lp16_fuse`) or without (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` (21 g, 57 min); without the fuse: STL exported, no 3MF yet |
+| Frame sides | 2 | `print/enclosure/frame_left.3mf`, `frame_right.3mf` (2 × 87 g, 2 × 3 h 40) |
+| Frame bars, keys, left plate | 2 + 4 + 1 | `print/enclosure/frame_bars.3mf` (74 g khaki + 18 g black, 3 h 28) |
+| Back cover, 3 pieces | 3 | `print/enclosure/cover_left.3mf`, `cover_middle.3mf`, `cover_right.3mf` (89 g, 86 g, 84 g; 3 h 05, 3 h 00, 3 h 10), no vents yet |
+| LP-16 plate, with the fuse (`side_plate_lp16_fuse`, centred, or `side_plate_lp16_fuse_low`) or without (`side_plate_lp16`) | 1 | `print/enclosure/side_plate_lp16_fuse.3mf` or `side_plate_lp16_fuse_low.3mf` (21 g, 56 and 57 min); without the fuse: exported, no 3MF yet |
 | Panel links | 10 + 2 spares | `print/fit-coupons/links_final.3mf` (8.8 g, 29 min) |
 | Drilling template | 3 | `print/fit-coupons/wall_template_*.3mf` (3 × 12 g, 3 × 23 min) |
 
@@ -408,8 +414,8 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
   holes (Ø 5 in Ø 4.3), the ring of the LP-16 inserts, and the deviations of the Adafruit model (§ 4).
 - No feature in error in the timeline.
 - Insert holes: closed bottom or shoulder, walls at least 1.6 (24 holes probed).
-- Side plates with the socket in both orientations (`check_side_plates.py`); fuse plate, connector facing down
-  (`side_plate_fuse.py`, `check`).
+- Side plates with the socket in both orientations (`check_side_plates.py`); fuse plates, centred and low, connector
+  facing down (`side_plate_fuse.py`, `check`).
 - Wall screw head path clear.
 - Flutes and fins (`relief.py`, `probe`): depths probed at the flutes, the lands, the cuts and past `flute_x_max`;
   `flute_d`, `flute_pitch` and `fin_n` changed then restored, the model follows.
@@ -420,7 +426,7 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 | --- | --- |
 | `lib.py` | common functions (parameters, sketches, extrusions, colours), taken from the Claudemètre |
 | `frame.py` | one-piece frame: box, window, slot, pocket, cavity, side interface |
-| `frame_split.py` | cutting the frame into 4 pieces, tongues, keys, V-grooves; STL export of the assembly and of the parts to print (`export_print`) |
+| `frame_split.py` | cutting the frame into 4 pieces, tongues, keys, V-grooves; STL export of the assembly, 3MF export (written by Fusion) of the parts to print (`export_print`) |
 | `side_plates.py`, `check_side_plates.py` | side plates, LP-16 socket, check |
 | `side_plate_fuse.py` | LP-16 plate with a fuse holder (Claudemètre port), check |
 | `front_stack.py` | acrylic, panels (Adafruit 5036 model), controller |

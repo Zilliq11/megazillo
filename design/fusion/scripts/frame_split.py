@@ -155,8 +155,11 @@ def write_stl(path, coords, idx, title):
 
 
 def export_print(ctx):
-    """STL for printing (mm, model frame, high quality mesh): the 4 frame pieces, the 4 keys, the left side plate, the
-    two LP-16 plates (with and without the fuse, shown or hidden) and the 3 back cover pieces, in %TEMP%\\megazillo\\export\\enclosure (+ enclosure.json). Recipes:
+    """Parts for printing, as 3MF files written by Fusion (high refinement, export_3mf of lib.py; parts leave Fusion
+    as 3MF, not STL, rule of 2026-12-18): the 4 frame pieces, the 4 keys, the left side plate, the LP-16 plates
+    (without the fuse, with the fuse centred or low; shown or hidden) and the 3 back cover pieces, in
+    %TEMP%\\megazillo\\export\\enclosure (+ enclosure.json). Each file is in the frame of the part's component: the
+    model frame for the frame, keys and back cover, the plate frame of side_plates.py for the side plates. Recipes:
     print/enclosure/*.recipe.json."""
     import json
     check_doc()
@@ -167,23 +170,18 @@ def export_print(ctx):
     info = {'version': doc.dataFile.latestVersionNumber, 'modified': doc.isModified, 'parts': {}}
     for o in root.occurrences:
         cname = o.component.name
-        lp16 = cname in ('side_plate_lp16', 'side_plate_lp16_fuse')     # both exported, shown or hidden
+        lp16 = cname.startswith('side_plate_lp16')     # all exported, shown or hidden
         if cname not in ('frame', 'side_plate', 'back_cover') and not lp16 or not (o.isLightBulbOn or lp16):
             continue
         for b in o.bRepBodies:
             if not b.isLightBulbOn:
                 continue
             name = b.name if cname != 'side_plate' else 'side_plate_left'
-            mc = b.meshManager.createMeshCalculator()
-            mc.setQuality(adsk.fusion.TriangleMeshQualityOptions.HighQualityTriangleMesh)
-            m = mc.calculate()
-            write_stl(os.path.join(out, name + '.stl'), m.nodeCoordinatesAsDouble, m.nodeIndices,
-                      'megazillo ' + name + ' (mm)')
-            info['parts'][name] = {'stl': name + '.stl', 'volume': round(b.volume * 1000, 2),
-                                   'triangles': m.triangleCount}
+            export_3mf(b, os.path.join(out, name + '.3mf'))
+            info['parts'][name] = {'3mf': name + '.3mf', 'volume': round(b.volume * 1000, 2)}
     with open(os.path.join(out, 'enclosure.json'), 'w', encoding='utf-8') as f:
         json.dump(info, f, indent=1)
-    print(out, {n: (p['triangles'], p['volume']) for n, p in info['parts'].items()},
+    print(out, {n: p['volume'] for n, p in info['parts'].items()},
           'version', info['version'], 'modified', info['modified'])
 
 

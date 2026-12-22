@@ -1,5 +1,5 @@
 {
- "description": "LP-16 side plate with a fuse holder (side_plate_lp16_fuse, port of the Claudemetre fuse plate), Fusion design megazillo v28, STL from design/fusion/scripts/frame_split.py (export_print). 6 fins on the flat parts (as the left plate), seating face on the bed, khaki PETG (head 2, colour set here). Tree supports (auto): as on the Claudemetre, expected only in the hollow behind the LP-16, removed from the back; the bore and the nut pocket of the fuse tube (45 deg walls) print without support: support blocker along the fuse axis (\u00d8 19, from the fuse face to the bed). Insert modifiers: 100% infill in a 10.3 mm cylinder around each of the 4 M3 insert seats of the LP-16 (inclined at 45 deg). No filament profile.",
+ "description": "LP-16 side plate with a fuse holder (side_plate_lp16_fuse, port of the Claudemetre fuse plate), Fusion design megazillo v28, parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the plate frame of side_plates.py (flat on XY, seating face z = 0; shapes below in that frame). 6 fins on the flat parts (as the left plate), seating face on the bed, khaki PETG (head 2, colour set here). Tree supports (auto): as on the Claudemetre, expected only in the hollow behind the LP-16, removed from the back; the bore and the nut pocket of the fuse tube (45 deg walls) print without support: support blocker along the fuse axis (\u00d8 19, from the fuse face to the bed). Insert modifiers: 100% infill in a 10.3 mm cylinder around each of the 4 M3 insert seats of the LP-16 (inclined at 45 deg). No filament profile.",
  "template": "u1-petg",
  "colours": {
   "2": "#6B7A33"
@@ -9,10 +9,10 @@
   {
    "name": "side_plate_lp16_fuse",
    "filament": 2,
-   "down": "-x",
+   "down": "-z",
    "parts": [
     {
-     "stl": "side_plate_lp16_fuse.stl"
+     "stl": "side_plate_lp16_fuse.3mf"
     }
    ],
    "modifiers": [
@@ -20,14 +20,14 @@
      "name": "insert_01",
      "cylinder": [
       [
-       271.8,
-       16.5,
-       -18.2
+       10.0,
+       18.2,
+       23.8
       ],
       [
-       267.56,
-       16.5,
-       -13.96
+       10.0,
+       13.96,
+       19.56
       ],
       10.3
      ],
@@ -40,14 +40,14 @@
      "name": "insert_02",
      "cylinder": [
       [
-       271.8,
-       36.5,
-       -18.2
+       -10.0,
+       18.2,
+       23.8
       ],
       [
-       267.56,
-       36.5,
-       -13.96
+       -10.0,
+       13.96,
+       19.56
       ],
       10.3
      ],
@@ -60,14 +60,14 @@
      "name": "insert_03",
      "cylinder": [
       [
-       257.66,
-       16.5,
-       -32.34
+       10.0,
+       32.34,
+       9.66
       ],
       [
-       253.42,
-       16.5,
-       -28.1
+       10.0,
+       28.1,
+       5.42
       ],
       10.3
      ],
@@ -80,14 +80,14 @@
      "name": "insert_04",
      "cylinder": [
       [
-       257.66,
-       36.5,
-       -32.34
+       -10.0,
+       32.34,
+       9.66
       ],
       [
-       253.42,
-       36.5,
-       -28.1
+       -10.0,
+       28.1,
+       5.42
       ],
       10.3
      ],
@@ -102,19 +102,20 @@
      "name": "fuse_bore",
      "cylinder": [
       [
-       269.32,
-       26.5,
-       4.78
+       -0.0,
+       -4.78,
+       21.32
       ],
       [
-       239.63,
-       26.5,
-       34.47
+       -0.0,
+       -34.47,
+       -8.37
       ],
       19
      ]
     }
-   ]
+   ],
+   "turn": -90
   }
  ]
 }

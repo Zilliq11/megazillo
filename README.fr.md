@@ -109,7 +109,7 @@ flowchart LR
   B -->|export_mockup.py| G["megazillo.glb"]
   G -->|GitHub Actions| P["Page 3D<br/>GitHub Pages"]
   B -->|render_readme.py| R["Rendus du README"]
-  F -->|STL| S["recettes d'impression"] -->|impression-3d| M["3MF pour la U1"]
+  F -->|3MF| S["recettes d'impression"] -->|impression-3d| M["3MF pour la U1"]
 ```
 
 Câblage de l'alimentation (distribution en étoile, un WAGO 221-415 par polarité) :

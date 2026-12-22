@@ -1,5 +1,5 @@
 {
- "description": "Frame side piece frame_left (C shape, 155 x 182 x 48). Fusion design megazillo v25 (frame cuts at x = +-96), STL from design/fusion/scripts/frame_split.py (export_print). Front face up, back edges of the walls on the bed, 5 mm brim, khaki PETG (head 2, colour set here). Variant of frame_left.recipe.json: automatic normal supports (band ledge behind the front, side window and rebate, key pockets). Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
+ "description": "Frame side piece frame_left (C shape, 155 x 182 x 48). Fusion design megazillo v25 (frame cuts at x = +-96), parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the frame of its component, the model frame here. Front face up, back edges of the walls on the bed, 5 mm brim, khaki PETG (head 2, colour set here). Variant of frame_left.recipe.json: automatic normal supports (band ledge behind the front, side window and rebate, key pockets). Insert modifiers: 100% infill in a 10.3 mm cylinder around each M3 insert seat (cover columns, side plate inserts). No filament profile.",
  "template": "u1-petg",
  "colours": {
   "2": "#6B7A33"
@@ -16,7 +16,7 @@
    },
    "parts": [
     {
-     "stl": "frame_left.stl"
+     "stl": "frame_left.3mf"
     }
    ],
    "modifiers": [

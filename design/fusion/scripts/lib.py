@@ -21,6 +21,17 @@ def design():
     return adsk.fusion.Design.cast(app.activeProduct)
 
 
+def export_3mf(body, path):
+    """Print mesh of a body as Fusion writes it: 3MF, high refinement, in the frame of the body's component (even for
+    a proxy of the assembly). Parts leave Fusion as 3MF, not STL (rule of 2026-12-18); the print recipes give their
+    shapes and pose in that frame."""
+    em = adsk.fusion.Design.cast(body.parentComponent.parentDesign).exportManager
+    opt = em.createC3MFExportOptions(body, path)
+    opt.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
+    opt.sendToPrintUtility = False
+    assert em.execute(opt), path
+
+
 def check_doc():
     name = app.activeDocument.name
     assert name == DOC_NAME or name.startswith(DOC_NAME + ' v'), name

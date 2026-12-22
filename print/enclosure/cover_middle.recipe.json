@@ -1,14 +1,32 @@
 {
- "description": "Back cover middle piece (2 panels of the middle column), Fusion design megazillo v23, STL from design/fusion/scripts/frame_split.py (export_print). Outer face on the bed: panel screw wells, supports and columns grow from it; only overhangs are the well floors (1.5 mm ring) and the WAGO holders (under 45 deg), no support. Black PETG (head 3). No vents yet (to be designed). No filament profile.",
+ "description": "Back cover middle piece (2 panels of the middle column), Fusion design megazillo v23, parts exported by Fusion as 3MF files from design/fusion/scripts/frame_split.py (export_print), in the frame of its component, the model frame here. Outer face on the bed: panel screw wells, supports and columns grow from it; only overhangs are the well floors (1.5 mm ring) and the WAGO holders (under 45 deg), no support. Black PETG (head 3). No vents yet (to be designed). No filament profile. Process settings of the maintainer's Snorca save, as cover_right (2026-12-18).",
  "template": "u1-petg",
+ "colours": {
+  "1": "#FFFFFF",
+  "2": "#000000",
+  "3": "#FFFFFF",
+  "4": "#000000"
+ },
+ "settings": {
+  "sparse_infill_pattern": "gyroid",
+  "brim_type": "no_brim",
+  "enable_prime_tower": "0",
+  "bridge_density": "80%",
+  "bridge_flow": "0.8",
+  "max_bridge_length": "10",
+  "internal_solid_infill_pattern": "rectilinear",
+  "raft_first_layer_expansion": "2",
+  "tree_support_branch_angle_organic": "40",
+  "filename_format": "{input_filename_base}_{filament_type[0]}_{print_time}.gcode"
+ },
  "objects": [
   {
    "name": "cover_middle",
-   "filament": 3,
+   "filament": 4,
    "down": "+y",
    "parts": [
     {
-     "stl": "cover_middle.stl"
+     "stl": "cover_middle.3mf"
     }
    ]
   }
