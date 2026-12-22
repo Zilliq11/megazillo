@@ -447,6 +447,11 @@ L'accès au contrôleur demande de décrocher le boîtier ; en temps normal, la 
 - Les cotes sont des paramètres utilisateur. Paramètres favoris : `border`, `panel_screw_l`, `panel_screw_e`,
   `boss_pin_l`, `link_pitch`, `link_pin_fit`, `key_fit`, `keyhole_head_d`, `keyhole_shank_d`, `flute_*`, `fin_*`.
 - Régénérer les fichiers d'impression : voir `print/README.fr.md`.
+- `design/fusion/megazillo.f3z` : archive du design (version 39) avec ses modèles externes, à ouvrir dans Fusion
+  (Fichier > Ouvrir, depuis l'ordinateur ; Fusion envoie le design et ses modèles dans le dossier choisi). Pour la
+  refaire : Fichier > Exporter, type `.f3z`, à la main (l'export par l'API laisse les modèles externes de côté).
+  Fusion écrit dans l'archive des chemins locaux, avec le nom d'utilisateur Windows : les remplacer avant de la
+  publier.
 - Maquette Blender et page 3D : après chaque version du design, `export_mockup_parts.py`, puis
   `build_enclosure_d.py` dans Blender et `export_mockup.py` (skill `update-mockup`, `design/mockup/README.fr.md`).
 

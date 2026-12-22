@@ -130,6 +130,7 @@ flowchart LR
 | `design/blender/scripts/build_enclosure_d.py` | script that rebuilds the mockup from the Fusion export |
 | `design/blender/scripts/export_mockup.py` | export of the mockup to the 3D page (`design/mockup/megazillo.glb`) |
 | `design/blender/scripts/render_readme.py` | renders of this README (`docs/images/`), made in Blender from the mockup |
+| `design/fusion/megazillo.f3z` | Fusion archive of the enclosure design (version 39), with its timeline, its parameters and the external models it uses (hardware, panel, controller…) |
 | `design/fusion/scripts/controller_model.py` | Fusion script of the space model of the Waveshare controller (2D drawing + photos) |
 | `design/fusion/scripts/*.py` | scripts of the Fusion designs `megazillo` (enclosure) and `megazillo-test-coupons` (test coupons, drilling template): frame and its cut into 4 pieces, side plates and LP-16, acrylic, panels and controller, back cover, panel links, hardware; role of each in `docs/enclosure.md` § 13 |
 | `print/` | print files: panel links and drilling template (`print/fit-coupons/`); see `print/README.md` |

@@ -130,6 +130,7 @@ flowchart LR
 | `design/blender/scripts/build_enclosure_d.py` | script qui reconstruit la maquette depuis l'export Fusion |
 | `design/blender/scripts/export_mockup.py` | export de la maquette vers la page 3D (`design/mockup/megazillo.glb`) |
 | `design/blender/scripts/render_readme.py` | rendus de ce README (`docs/images/`), faits dans Blender depuis la maquette |
+| `design/fusion/megazillo.f3z` | archive Fusion du design du boîtier (version 39), avec sa chronologie, ses paramètres et les modèles externes utilisés (visserie, dalle, contrôleur…) |
 | `design/fusion/scripts/controller_model.py` | script Fusion du modèle d'encombrement du contrôleur Waveshare (plan 2D + photos) |
 | `design/fusion/scripts/*.py` | scripts des designs Fusion `megazillo` (boîtier) et `megazillo-test-coupons` (épreuves, patron de perçage) : cadre et sa coupe en 4 pièces, flancs et LP-16, acrylique, dalles et contrôleur, fond, barrettes, visserie ; rôle de chacun dans `docs/fr/enclosure.md` § 13 |
 | `print/` | fichiers d'impression : barrettes de liaison et patron de perçage (`print/fit-coupons/`) ; voir `print/README.fr.md` |
