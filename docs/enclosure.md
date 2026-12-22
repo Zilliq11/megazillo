@@ -2,8 +2,9 @@
 
 **English** | [Français](fr/enclosure.md)
 
-Status as of 2026-12-10: Fusion design "megazillo" **version 25** (relief: flutes and fins; acrylic slot widened; key
-fit set; frame cuts moved to ±96), test coupons and drilling template in "megazillo-test-coupons" **version 5** (Fusion folder `megazillo/`).
+Status as of 2026-12-22: Fusion design "megazillo" **version 39** (since version 25: fuse side plate, centred and low;
+speaker mount; wall feet; WAGO holders sunk into the cover), test coupons, gluing aids and drilling template in
+"megazillo-test-coupons" **version 9** (Fusion folder `megazillo/`).
 Dimensions come from the design's user parameters (names in backticks, e.g. `out_w`). The Blender mockup
 (`design/blender/`) and the 3D page "Megazillo éclaté" are rebuilt from this design (§ 13).
 

@@ -1,7 +1,7 @@
 {
  "source": {
   "document": "megazillo",
-  "version": 38,
+  "version": 39,
   "modified": false
  },
  "units": "mm, Fusion frame: x right, y from the front face towards the wall, z up",
@@ -174,6 +174,36 @@
    ],
    "metal": false,
    "roughness": 0.265,
+   "opacity": 1.0
+  },
+  "Opaque(126,126,134)": {
+   "rgb": [
+    126,
+    126,
+    134
+   ],
+   "metal": false,
+   "roughness": 0.2,
+   "opacity": 1.0
+  },
+  "Opaque(14,14,16)": {
+   "rgb": [
+    14,
+    14,
+    16
+   ],
+   "metal": false,
+   "roughness": 0.2,
+   "opacity": 1.0
+  },
+  "PETG noir - logo": {
+   "rgb": [
+    27,
+    27,
+    27
+   ],
+   "metal": false,
+   "roughness": 0.707,
    "opacity": 1.0
   },
   "Opaque(203,203,203)": {
@@ -514,46 +544,10 @@
     "tris": 600
    }
   ],
-  "body:side_plate_lp16_fuse/side_plate_lp16_fuse": [
-   {
-    "material": "mz_petg_khaki",
-    "offset": 2755776,
-    "verts": 1852,
-    "tris": 1722
-   }
-  ],
-  "model:connector_LP-16_2pole": [
-   {
-    "material": "mz_black_oxide",
-    "offset": 2820888,
-    "verts": 2088,
-    "tris": 1896
-   }
-  ],
-  "model:fuse_holder_5x20": [
-   {
-    "material": "Opaque(203,203,203)",
-    "offset": 2893752,
-    "verts": 1406,
-    "tris": 1468
-   },
-   {
-    "material": "Opaque(246,246,243)",
-    "offset": 2945112,
-    "verts": 336,
-    "tris": 328
-   },
-   {
-    "material": "Opaque(63,63,63)",
-    "offset": 2957112,
-    "verts": 13162,
-    "tris": 14244
-   }
-  ],
   "body:wall_feet/wall_foot_1": [
    {
     "material": "mz_petg_black",
-    "offset": 3443928,
+    "offset": 2755776,
     "verts": 528,
     "tris": 522
    }
@@ -561,7 +555,7 @@
   "body:wall_feet/wall_foot_2": [
    {
     "material": "mz_petg_black",
-    "offset": 3462864,
+    "offset": 2774712,
     "verts": 528,
     "tris": 522
    }
@@ -569,7 +563,7 @@
   "body:wall_feet/wall_foot_5": [
    {
     "material": "mz_petg_black",
-    "offset": 3481800,
+    "offset": 2793648,
     "verts": 528,
     "tris": 522
    }
@@ -577,7 +571,7 @@
   "body:wall_feet/wall_foot_6": [
    {
     "material": "mz_petg_black",
-    "offset": 3500736,
+    "offset": 2812584,
     "verts": 528,
     "tris": 522
    }
@@ -585,7 +579,7 @@
   "body:wall_feet/wall_foot_4": [
    {
     "material": "mz_petg_black",
-    "offset": 3519672,
+    "offset": 2831520,
     "verts": 528,
     "tris": 522
    }
@@ -593,9 +587,57 @@
   "body:wall_feet/wall_foot_3": [
    {
     "material": "mz_petg_black",
-    "offset": 3538608,
+    "offset": 2850456,
     "verts": 528,
     "tris": 522
+   }
+  ],
+  "body:side_plate_lp16_fuse_low/side_plate_lp16_fuse_low": [
+   {
+    "material": "mz_petg_khaki",
+    "offset": 2869392,
+    "verts": 1876,
+    "tris": 1738
+   }
+  ],
+  "model:connector_LP-16_2pole": [
+   {
+    "material": "Opaque(126,126,134)",
+    "offset": 2935272,
+    "verts": 158,
+    "tris": 156
+   },
+   {
+    "material": "Opaque(14,14,16)",
+    "offset": 2940936,
+    "verts": 948,
+    "tris": 844
+   },
+   {
+    "material": "PETG noir - logo",
+    "offset": 2973816,
+    "verts": 982,
+    "tris": 896
+   }
+  ],
+  "model:fuse_holder_5x20": [
+   {
+    "material": "Opaque(203,203,203)",
+    "offset": 3008136,
+    "verts": 1406,
+    "tris": 1468
+   },
+   {
+    "material": "Opaque(246,246,243)",
+    "offset": 3059496,
+    "verts": 336,
+    "tris": 328
+   },
+   {
+    "material": "Opaque(63,63,63)",
+    "offset": 3071496,
+    "verts": 13162,
+    "tris": 14244
    }
   ]
  },
@@ -3121,270 +3163,6 @@
    ]
   },
   {
-   "name": "side_plate_lp16_fuse",
-   "component": "side_plate_lp16_fuse",
-   "path": "side_plate_lp16_fuse:1",
-   "mesh": "body:side_plate_lp16_fuse/side_plate_lp16_fuse",
-   "matrix": [
-    0.0,
-    0.0,
-    1.0,
-    248.0,
-    -1.0,
-    -0.0,
-    0.0,
-    26.5,
-    0.0,
-    -1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "connector_LP-16_2pole:2",
-   "component": "connector_LP-16_2pole",
-   "path": "side_plate_lp16_fuse:1/connector_LP-16_2pole:2",
-   "mesh": "model:connector_LP-16_2pole",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    264.727922,
-    -1.0,
-    -0.0,
-    -0.0,
-    26.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -25.272078,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "heat_insert_M3:25",
-   "component": "heat_insert_M3",
-   "path": "side_plate_lp16_fuse:1/heat_insert_M3:25",
-   "mesh": "model:heat_insert_M3",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    271.79899,
-    -1.0,
-    -0.0,
-    -0.0,
-    36.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -18.20101,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "heat_insert_M3:26",
-   "component": "heat_insert_M3",
-   "path": "side_plate_lp16_fuse:1/heat_insert_M3:26",
-   "mesh": "model:heat_insert_M3",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    271.79899,
-    -1.0,
-    -0.0,
-    -0.0,
-    16.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -18.20101,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "heat_insert_M3:27",
-   "component": "heat_insert_M3",
-   "path": "side_plate_lp16_fuse:1/heat_insert_M3:27",
-   "mesh": "model:heat_insert_M3",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    257.656854,
-    -1.0,
-    -0.0,
-    -0.0,
-    16.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -32.343146,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "heat_insert_M3:28",
-   "component": "heat_insert_M3",
-   "path": "side_plate_lp16_fuse:1/heat_insert_M3:28",
-   "mesh": "model:heat_insert_M3",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    257.656854,
-    -1.0,
-    -0.0,
-    -0.0,
-    36.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -32.343146,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "screw_FHCS_M3x12:17",
-   "component": "screw_FHCS_M3x12",
-   "path": "side_plate_lp16_fuse:1/screw_FHCS_M3x12:17",
-   "mesh": "model:screw_FHCS_M3x12",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    274.415285,
-    -1.0,
-    -0.0,
-    -0.0,
-    36.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -20.817305,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "screw_FHCS_M3x12:18",
-   "component": "screw_FHCS_M3x12",
-   "path": "side_plate_lp16_fuse:1/screw_FHCS_M3x12:18",
-   "mesh": "model:screw_FHCS_M3x12",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    260.273149,
-    -1.0,
-    -0.0,
-    -0.0,
-    36.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -34.959441,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "screw_FHCS_M3x12:19",
-   "component": "screw_FHCS_M3x12",
-   "path": "side_plate_lp16_fuse:1/screw_FHCS_M3x12:19",
-   "mesh": "model:screw_FHCS_M3x12",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    274.415285,
-    -1.0,
-    -0.0,
-    -0.0,
-    16.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -20.817305,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "screw_FHCS_M3x12:20",
-   "component": "screw_FHCS_M3x12",
-   "path": "side_plate_lp16_fuse:1/screw_FHCS_M3x12:20",
-   "mesh": "model:screw_FHCS_M3x12",
-   "matrix": [
-    -0.0,
-    -0.707107,
-    0.707107,
-    260.273149,
-    -1.0,
-    -0.0,
-    -0.0,
-    16.5,
-    0.0,
-    -0.707107,
-    -0.707107,
-    -34.959441,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
-   "name": "fuse_holder_5x20:1",
-   "component": "fuse_holder_5x20",
-   "path": "side_plate_lp16_fuse:1/fuse_holder_5x20:1",
-   "mesh": "model:fuse_holder_5x20",
-   "matrix": [
-    0.707107,
-    0.0,
-    0.707107,
-    274.98097,
-    0.0,
-    -1.0,
-    -0.0,
-    26.5,
-    0.707107,
-    0.0,
-    -0.707107,
-    -0.876894,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ]
-  },
-  {
    "name": "wall_foot_1",
    "component": "wall_feet",
    "path": "wall_feet:1",
@@ -3522,6 +3300,270 @@
     0.0,
     1.0,
     0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "side_plate_lp16_fuse_low",
+   "component": "side_plate_lp16_fuse_low",
+   "path": "side_plate_lp16_fuse_low:1",
+   "mesh": "body:side_plate_lp16_fuse_low/side_plate_lp16_fuse_low",
+   "matrix": [
+    0.0,
+    0.0,
+    1.0,
+    248.0,
+    -1.0,
+    -0.0,
+    0.0,
+    26.5,
+    0.0,
+    -1.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "connector_LP-16_2pole:3",
+   "component": "connector_LP-16_2pole",
+   "path": "side_plate_lp16_fuse_low:1/connector_LP-16_2pole:3",
+   "mesh": "model:connector_LP-16_2pole",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    264.727922,
+    -1.0,
+    -0.0,
+    -0.0,
+    26.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -51.272078,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:29",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16_fuse_low:1/heat_insert_M3:29",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    271.79899,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -44.20101,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:30",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16_fuse_low:1/heat_insert_M3:30",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    271.79899,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -44.20101,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:31",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16_fuse_low:1/heat_insert_M3:31",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    257.656854,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -58.343146,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "heat_insert_M3:32",
+   "component": "heat_insert_M3",
+   "path": "side_plate_lp16_fuse_low:1/heat_insert_M3:32",
+   "mesh": "model:heat_insert_M3",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    257.656854,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -58.343146,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:21",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16_fuse_low:1/screw_FHCS_M3x12:21",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    274.415285,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -46.817305,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:22",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16_fuse_low:1/screw_FHCS_M3x12:22",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    260.273149,
+    -1.0,
+    -0.0,
+    -0.0,
+    36.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -60.959441,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:23",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16_fuse_low:1/screw_FHCS_M3x12:23",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    274.415285,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -46.817305,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "screw_FHCS_M3x12:24",
+   "component": "screw_FHCS_M3x12",
+   "path": "side_plate_lp16_fuse_low:1/screw_FHCS_M3x12:24",
+   "mesh": "model:screw_FHCS_M3x12",
+   "matrix": [
+    -0.0,
+    -0.707107,
+    0.707107,
+    260.273149,
+    -1.0,
+    -0.0,
+    -0.0,
+    16.5,
+    0.0,
+    -0.707107,
+    -0.707107,
+    -60.959441,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "fuse_holder_5x20:2",
+   "component": "fuse_holder_5x20",
+   "path": "side_plate_lp16_fuse_low:1/fuse_holder_5x20:2",
+   "mesh": "model:fuse_holder_5x20",
+   "matrix": [
+    0.707107,
+    0.0,
+    0.707107,
+    274.98097,
+    0.0,
+    -1.0,
+    -0.0,
+    26.5,
+    0.707107,
+    0.0,
+    -0.707107,
+    -26.876894,
     0.0,
     0.0,
     0.0,

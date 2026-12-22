@@ -2,9 +2,9 @@
 
 [English](../enclosure.md) | **Français**
 
-État au 2026-12-10 : design Fusion « megazillo » **version 25** (relief : cannelures et ailettes ; rainure de
-l'acrylique élargie ; jeu des clés réglé ; coupes du cadre décalées à ±96), épreuves et patron de perçage dans « megazillo-test-coupons » **version 5**
-(dossier Fusion `megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits,
+État au 2026-12-22 : design Fusion « megazillo » **version 39** (depuis la version 25 : plaque à fusible, centrée et
+basse ; monture du haut-parleur ; pieds muraux ; supports de WAGO enfoncés dans le fond), épreuves, aides au collage et
+patron de perçage dans « megazillo-test-coupons » **version 9** (dossier Fusion `megazillo/`). Les cotes viennent des paramètres utilisateur du design (noms entre crochets droits,
 ex. `out_w`). La maquette Blender (`design/blender/`) et la page 3D « Megazillo éclaté » sont reconstruites depuis ce
 design (§ 13).
 
