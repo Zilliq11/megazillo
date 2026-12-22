@@ -1,6 +1,6 @@
 ---
 name: update-fusion-archive
-description: "Updates the published Fusion archive design/fusion/megazillo.f3z from a .f3z exported by hand from Fusion: removes the Windows user name that Fusion writes into it, checks that nothing personal is left and that the external models are inside, updates the version in the docs. Use after a new version of the Fusion design \"megazillo\", when the maintainer has exported a .f3z or asks to clean, update or publish the Fusion file, when the Git hook refuses the archive, and as step 0 of update-mockup."
+description: "Updates the published Fusion archive design/fusion/megazillo.f3z from a .f3z exported by hand from Fusion: removes the Windows user name that Fusion writes into it, checks that nothing personal is left and that the external models are inside, updates the version in the docs. Use after a new version of the Fusion design \"megazillo\", when the maintainer has exported a .f3z or asks to clean, update or publish the Fusion file, or when the Git hook refuses the archive. To publish the archive and the 3D page together: publish-design."
 ---
 
 # Fusion archive of the enclosure (`design/fusion/megazillo.f3z`)

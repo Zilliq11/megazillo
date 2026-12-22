@@ -55,7 +55,9 @@ in `CLAUDE.local.md` when it exists (not in git).
   Never model in Blender: a new or changed part comes from Fusion, through a new export. Steps: skill
   `update-mockup` (`.claude/skills/`), details in `design/mockup/README.md`.
 - Fusion archive `design/fusion/megazillo.f3z`: **never commit an export as it comes out of Fusion** (it holds the
-  Windows user name in compressed entries); skill `update-fusion-archive`, at each published version of the design.
+  Windows user name in compressed entries); skill `update-fusion-archive`.
+- **Publishing a version of the design**: skill `publish-design`, which runs `update-fusion-archive` and
+  `update-mockup` on the same version, then docs, commit, push and check of the page.
 - `design/blender/enclosure-d.blend` is rebuilt entirely by `design/blender/scripts/build_enclosure_d.py` (exec it in
   Blender with `__file__` set: it writes its fingerprint and the Fusion export's into the scene, which the page
   export checks). Change the script, never the objects by hand. It sorts the parts into the page collections (one
