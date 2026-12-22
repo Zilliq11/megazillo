@@ -49,10 +49,13 @@ in `CLAUDE.local.md` when it exists (not in git).
   Fusion "megazillo" ──export_mockup_parts.py──► design/blender/fusion_export/ (parts.json, meshes.bin.gz)
         ──build_enclosure_d.py──► enclosure-d.blend ──export_mockup.py + parts.json──► design/mockup/megazillo.glb
         ──standalone_page.py──► standalone page (published by the maintainer)
+  Fusion "megazillo" ──File > Export, by hand──► .f3z ──clean_f3z.py──► design/fusion/megazillo.f3z
   ```
 
   Never model in Blender: a new or changed part comes from Fusion, through a new export. Steps: skill
   `update-mockup` (`.claude/skills/`), details in `design/mockup/README.md`.
+- Fusion archive `design/fusion/megazillo.f3z`: **never commit an export as it comes out of Fusion** (it holds the
+  Windows user name in compressed entries); skill `update-fusion-archive`, at each published version of the design.
 - `design/blender/enclosure-d.blend` is rebuilt entirely by `design/blender/scripts/build_enclosure_d.py` (exec it in
   Blender with `__file__` set: it writes its fingerprint and the Fusion export's into the scene, which the page
   export checks). Change the script, never the objects by hand. It sorts the parts into the page collections (one
@@ -69,7 +72,8 @@ in `CLAUDE.local.md` when it exists (not in git).
 - Never change a `.blend` file of another project: check `bpy.data.filepath` first.
 - Units: 1 Blender unit = 1 m; the Fusion export is in mm, Fusion frame (x right, y towards the wall, z up).
 - Hooks: `.claude/hooks/mockup-reminder.sh` flags a stale 3D page after a change of its inputs; `.githooks/pre-commit`
-  refuses a design commit with a stale GLB (`git config core.hooksPath .githooks` once per clone).
+  refuses a design commit with a stale GLB, or a Fusion archive older than the export or with personal data (needs
+  `uv`; `git config core.hooksPath .githooks` once per clone).
 
 ## Design constraints
 

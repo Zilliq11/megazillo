@@ -38,6 +38,9 @@ ns = {'__file__': p, '__name__': 'export_mockup_parts'}; exec(compile(open(p, en
 ns['run'](None)
 ```
 
+Same version, same time: the published archive `design/fusion/megazillo.f3z` (skill `update-fusion-archive`: export by
+hand, cleaning, check). The Git hook refuses an archive older than this export.
+
 A few seconds; it writes into the repository (≈ 0.5 MB). Only visible parts are exported: a plate or a component
 hidden in Fusion does not show on the page.
 
@@ -114,5 +117,6 @@ keeping its title and icon.
 ## 5. Finish
 
 `python3 design/mockup/tools/check_mockup.py` must say "up to date". Commit only when asked: the
-`.githooks/pre-commit` hook refuses a commit touching the design with a stale GLB (enabled by
+`.githooks/pre-commit` hook refuses a commit touching the design with a stale GLB or a Fusion archive that is older
+than the export or holds personal data (enabled by
 `git config core.hooksPath .githooks`).

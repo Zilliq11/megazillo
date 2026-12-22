@@ -4,3 +4,13 @@
 if git diff --cached --name-only | grep -qE '^design/(blender/scripts/(build_enclosure_d|export_mockup)\.py|blender/enclosure-d\.blend|blender/fusion_export/|mockup/(parts\.json|megazillo\.glb))'; then
   python3 design/mockup/tools/check_mockup.py --quiet || exit 1
 fi
+# Refuse a Fusion archive with personal data (local paths, user name), without its external models, or older than the
+# Fusion export of the mockup. Checks the staged files, not the working copies.
+if git diff --cached --name-only --diff-filter=d | grep -qE '^design/(fusion/megazillo\.f3z|blender/fusion_export/parts\.json)$'; then
+  command -v uv >/dev/null || { echo "pre-commit: uv is needed to check design/fusion/megazillo.f3z" >&2; exit 1; }
+  tmp=$(mktemp -d) || exit 1
+  trap 'rm -rf "$tmp"' EXIT
+  git show :design/fusion/megazillo.f3z > "$tmp/a.f3z" && git show :design/blender/fusion_export/parts.json > "$tmp/p.json" &&
+    uv run -q --script .claude/skills/update-fusion-archive/scripts/clean_f3z.py --check "$tmp/a.f3z" "$tmp/p.json" >/dev/null || {
+      echo "pre-commit: design/fusion/megazillo.f3z refused, see skill update-fusion-archive" >&2; exit 1; }
+fi

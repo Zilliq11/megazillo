@@ -449,7 +449,7 @@ Reaching the controller requires taking the enclosure off the wall; normally, up
 - `design/fusion/megazillo.f3z`: archive of the design (version 39) with its external models, to open in Fusion
   (File > Open, from the computer; Fusion uploads the design and its models to the chosen folder). To redo it: File >
   Export, type `.f3z`, by hand (the API export leaves the external models out). Fusion writes local paths, with the
-  Windows user name, into the archive: replace them before publishing it.
+  Windows user name, into the archive: `clean_f3z.py` removes them before publication (skill `update-fusion-archive`).
 - Blender mockup and 3D page: after each version of the design, `export_mockup_parts.py`, then
   `build_enclosure_d.py` in Blender and `export_mockup.py` (skill `update-mockup`, `design/mockup/README.md`
   (in French)).
