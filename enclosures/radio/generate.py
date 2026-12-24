@@ -227,7 +227,8 @@ part("speaker", "Haut-parleur 45 × 100", """  // rough: outline of the speaker 
   sketch ear_plan on xz(-12.5) { ears = rect(100, 45, center: [-160, -119]) - repeat(circle(d: 6.5), at: grid(center: [-160, -119], count: [2, 2], step: [91, 36])) }
   ears = extrude(ear_plan, 2, down: true)
 """, "#26282b", "ABS", "bought")
-part("acrylic", "Acrylique fumé", """  // rough: opaque here, 21 % transmission in reality
+part("acrylic", "Acrylique fumé (option)", """  // Optional: nothing is held by it, the panels are screwed to their holders
+  // rough: opaque here, 21 % transmission in reality
   sketch sheet_plan on xz { sheet = rect(488, 168) }
   sheet = extrude(sheet_plan, 3, down: true)
 """, "#14161a", "Acrylic", "bought")

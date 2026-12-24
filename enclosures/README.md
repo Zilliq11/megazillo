@@ -28,11 +28,13 @@ Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). This fol
 | Legs | 4 | wood-look PLA |
 | Trim, knobs | 2 + 2 | brass-look PLA |
 
-Hardware: 60 M3 × 5 × 4 heat-set inserts; M3 screws: 8 × 12 mm (box joints), 20 × 10 mm (cheeks, legs), 56 × 8 mm (panels, holders, back, speaker); acrylic 488 × 168 × 3; LP-16 inlet and 5 × 20 fuse holder at the back.
+Hardware: 60 M3 × 5 × 4 heat-set inserts; M3 screws: 8 × 12 mm (box joints), 20 × 10 mm (cheeks, legs), 56 × 8 mm (panels, holders, back, speaker); acrylic 488 × 168 × 3 (optional); LP-16 inlet and 5 × 20 fuse holder at the back.
 
 Staggered joints: the panels meet at x = ±80 mm, the box is cut at ±100, the panel holders at 0 and the back at ±68, so a screwed part runs unbroken across every panel and box joint.
 
-Assembly: join the box from inside, put the acrylic then the panels in from the back, screw the holders, wire, close. Grille and trim are glued; the script name is glued on the plain half of the grille. Its outlines (`radio/name.svg`) come from the font [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), with the letters joined.
+The smoked acrylic is optional: the panels are screwed to their holders and do not rest on it. Without it the screen is much brighter, but the unlit LEDs and the panel joints show, the panels sit about 6 mm behind the front with a 1 mm gap around them, and the LEDs are not protected. It can be added later by taking out the back and the panel holders.
+
+Assembly: join the box from inside, put the acrylic (optional) then the panels in from the back, screw the holders, wire, close. Grille and trim are glued; the script name is glued on the plain half of the grille. Its outlines (`radio/name.svg`) come from the font [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), with the letters joined.
 
 Checked in CAD: no overlap, walls of at least 1.6 mm on the box, holders and grille, and no support needed for any piece in its given position. Strength was not calculated. To check on test prints first: insert holes, knob bore (6 mm D shaft), fuse holder thread, speaker columns.
 

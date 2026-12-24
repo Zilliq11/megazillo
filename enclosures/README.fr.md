@@ -28,11 +28,13 @@ Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichie
 | Pieds | 4 | PLA aspect bois |
 | Filet, boutons | 2 + 2 | PLA aspect laiton |
 
-Visserie : 60 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 56 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
+Visserie : 60 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 56 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 (en option) ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
 
 Joints décalés : les panneaux se touchent à x = ±80 mm, le caisson est coupé à ±100, les porte-panneaux à 0 et le fond à ±68. Une pièce vissée passe donc d'un seul tenant sur chaque joint des panneaux et du caisson.
 
-Montage : assembler le caisson par l'intérieur, poser l'acrylique puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent ; le nom se colle sur la moitié pleine de la grille. Son tracé (`radio/name.svg`) vient de la police [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), lettres reliées.
+L'acrylique fumé est en option : les panneaux sont vissés à leurs porte-panneaux et ne reposent pas dessus. Sans lui, l'écran est bien plus lumineux, mais on voit les LED éteintes et les joints des panneaux, les panneaux sont environ 6 mm en retrait avec un jour de 1 mm autour, et les LED ne sont pas protégées. On peut l'ajouter plus tard en démontant le fond et les porte-panneaux.
+
+Montage : assembler le caisson par l'intérieur, poser l'acrylique (en option) puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent ; le nom se colle sur la moitié pleine de la grille. Son tracé (`radio/name.svg`) vient de la police [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), lettres reliées.
 
 Vérifié en CAO : aucune collision, parois d'au moins 1,6 mm sur le caisson, les porte-panneaux et la grille, et aucun support nécessaire pour les pièces, dans la position donnée. La solidité n'a pas été calculée. À essayer d'abord sur de petites épreuves : trous d'inserts, perçage des boutons (axe en D de 6 mm), filet du porte-fusible, colonnes du haut-parleur.
 
