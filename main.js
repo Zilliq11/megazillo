@@ -47,6 +47,9 @@ const TEXTS = {
     screen: "Écran",
     screenOn: "Allumé",
     screenOff: "Éteint",
+    acrylic: "Acrylique (option)",
+    acrylicOn: "Avec",
+    acrylicOff: "Sans",
     parts: "Pièces",
     webgl: "Cette page a besoin de WebGL, qui n'est pas disponible dans ce navigateur.",
     error: "Le modèle n'a pas pu être chargé.",
@@ -79,6 +82,9 @@ const TEXTS = {
     screen: "Screen",
     screenOn: "On",
     screenOff: "Off",
+    acrylic: "Acrylic (optional)",
+    acrylicOn: "With",
+    acrylicOff: "Without",
     parts: "Parts",
     webgl: "This page needs WebGL, which is not available in this browser.",
     error: "The model could not be loaded.",
@@ -323,6 +329,7 @@ function buildList() {
   const list = $("parts");
   for (const g of Object.keys(groups)) {
     list.append(row(g, (v) => {
+      if (g === ACRYLIC) return setAcrylic(v);
       shown[g] = v;
       applyVisibility();
     }));
@@ -344,6 +351,18 @@ function applyScreen() {
   for (const b of $("screens").children) b.setAttribute("aria-pressed", String((b.dataset.screen === "on") === screenOn));
   dirty = true;
 }
+
+// --- optional acrylic sheet: the buttons and the checkbox of the list do the same thing
+
+const ACRYLIC = "acrylic";
+
+function setAcrylic(on) {
+  shown[ACRYLIC] = on;
+  $(`part-${ACRYLIC}`).checked = on;
+  for (const b of $("acrylics").children) b.setAttribute("aria-pressed", String((b.dataset.acrylic === "on") === on));
+  applyVisibility();
+}
+for (const b of $("acrylics").children) b.addEventListener("click", () => setAcrylic(b.dataset.acrylic === "on"));
 
 // --- pointer
 
@@ -458,6 +477,10 @@ function prepare(gltf) {
 
   buildList();
   applyVisibility();
+  if (groups[ACRYLIC]) {
+    $("acrylic-block").hidden = false;
+    setAcrylic(params.get("acrylic") !== "off");   // ?acrylic=off opens without the sheet
+  }
   setView(params.has("view") && VIEWS[params.get("view")] ? params.get("view") : "iso", true);
   waiting.hidden = true;
   showCard();
