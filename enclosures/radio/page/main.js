@@ -347,7 +347,10 @@ function buildList() {
 // --- screen: the image of the lit surface (led_content in the Blender scene)
 
 function applyScreen() {
-  for (const m of screenMaterials) m.emissiveIntensity = screenOn ? SCREEN_GLOW : 0;
+  for (const m of screenMaterials) {
+    m.emissiveIntensity = SCREEN_GLOW;
+    m.visible = screenOn;          // the lit pixels are separate shapes: hidden when the screen is off
+  }
   for (const b of $("screens").children) b.setAttribute("aria-pressed", String((b.dataset.screen === "on") === screenOn));
   dirty = true;
 }
