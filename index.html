@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radio Megazillo</title>
+<meta name="description" content="Maquette 3D de la Radio Megazillo : un afficheur LED de 192 × 64 pixels dans un boîtier de poste des années 50-60.">
+<meta name="theme-color" content="#1c1510">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Damion&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><span class="brand">Megazillo</span> <span class="spec">RADIO · 192 × 64</span></h1>
+    <p class="lede" data-i18n="lede">Un afficheur LED dans un boîtier de vieux poste de radio, à imprimer en 3D.</p>
+    <label class="lang-picker">
+      <span class="flag" id="flag" aria-hidden="true"></span>
+      <select id="lang" data-i18n-aria="lang" aria-label="Langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="workspace">
+    <section class="scene" id="scene" data-i18n-aria="scene" aria-label="Maquette 3D : glisser pour tourner, molette ou pincement pour zoomer">
+      <canvas id="view"></canvas>
+      <p class="waiting" id="waiting" role="status">Chargement du modèle…</p>
+      <div class="card" id="card" aria-live="polite">
+        <b id="card-name" data-i18n="model">Maquette</b>
+        <span id="card-detail">Glisser pour tourner, molette pour zoomer. Survoler une pièce pour la nommer.</span>
+      </div>
+    </section>
+
+    <aside class="rack" data-i18n-aria="controls" aria-label="Commandes de la maquette">
+      <fieldset>
+        <legend data-i18n="explode">Ouverture</legend>
+        <div class="keys">
+          <button class="key" type="button" id="assembled" aria-pressed="false" data-i18n="assembled">Assemblé</button>
+          <button class="key" type="button" id="exploded" aria-pressed="false" data-i18n="exploded">Éclaté</button>
+        </div>
+        <input type="range" id="explode" min="0" max="100" value="0" data-i18n-aria="slider" aria-label="Ouverture de l'éclaté, en pour cent">
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="view">Vue</legend>
+        <div class="keys two" id="views">
+          <button class="key" type="button" data-view="iso" aria-pressed="true" data-i18n="viewIso">Trois quarts</button>
+          <button class="key" type="button" data-view="front" aria-pressed="false" data-i18n="viewFront">Face</button>
+          <button class="key" type="button" data-view="side" aria-pressed="false" data-i18n="viewSide">Côté</button>
+          <button class="key" type="button" data-view="back" aria-pressed="false" data-i18n="viewBack">Dos</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="screen-block" hidden>
+        <legend data-i18n="screen">Écran</legend>
+        <div class="keys" id="screens">
+          <button class="key" type="button" data-screen="on" aria-pressed="true" data-i18n="screenOn">Allumé</button>
+          <button class="key" type="button" data-screen="off" aria-pressed="false" data-i18n="screenOff">Éteint</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="parts">Pièces</legend>
+        <div class="parts" id="parts"></div>
+      </fieldset>
+
+      <p class="note" id="note"></p>
+    </aside>
+  </main>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
