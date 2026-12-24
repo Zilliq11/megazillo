@@ -1,0 +1,36 @@
+[English](README.md) | **Français**
+
+# D'autres boîtiers pour Megazillo
+
+Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm). Ce dossier n'existe que dans ce fork ; le boîtier d'origine n'est pas modifié (`docs/fr/enclosure.md`).
+
+- `concepts/` : six maquettes de style, pas imprimables telles quelles.
+- `radio/` : la radio des années 60, découpée en pièces pour un plateau de 250 mm. **Rien n'a encore été imprimé ni monté.**
+
+![Six styles](concepts/preview.png)
+
+## Radio
+
+![Radio](radio/preview.png)
+
+576 × 300 × 122 mm avec les pieds et les boutons. Les cotes des panneaux, de l'acrylique, du contrôleur et des inserts viennent des documents et de l'export Fusion de ce dépôt.
+
+| Pièce | Morceaux | Matière |
+|---|---|---|
+| Caisson | 4 (gauche, haut, bas, droite) | PETG crème |
+| Porte-panneaux | 3 | PETG foncé |
+| Fond | 3 | PETG foncé |
+| Grille | 2 | PETG crème |
+| Joues | 2 | PLA aspect bois, ou chêne de 18 mm |
+| Pieds | 4 | PLA aspect bois |
+| Filet, boutons | 2 + 2 | PLA aspect laiton |
+
+Visserie : 56 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 52 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
+
+Montage : assembler le caisson par l'intérieur, poser l'acrylique puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent.
+
+Vérifié en CAO : aucune collision, parois d'au moins 1,6 mm sur le caisson, les porte-panneaux et la grille, et aucun support nécessaire pour les pièces contrôlées, dans la position donnée. À essayer d'abord sur de petites épreuves : trous d'inserts, perçage des boutons (axe en D de 6 mm), filet du porte-fusible, colonnes du haut-parleur.
+
+Pas résolu : les supports des WAGO, et les deux boutons. Le contrôleur n'a que deux broches libres : des encodeurs demandent une carte I²C ou un second ESP.
+
+Fichiers d'impression : `radio/print/` ; les filaments se choisissent dans le slicer. `generate.py` écrit la source CAO (Partdown, pour l'artifact 3D Builds) : `python3 enclosures/radio/generate.py <dossier>`.
