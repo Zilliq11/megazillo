@@ -557,9 +557,8 @@ new GLTFLoader().load(
   "radio.glb",
   prepare,
   (e) => {
-    waiting.textContent = e.lengthComputable
-      ? `${t("loading")} ${Math.round((e.loaded / e.total) * 100)} %`
-      : `${t("loading")} ${t("mb")(e.loaded / 1e6)}`;
+    // No percentage: GitHub Pages compresses the file, so the announced total is not the size received.
+    waiting.textContent = `${t("loading")} ${t("mb")(e.loaded / 1e6)}`;
   },
   (error) => {
     console.error(error);
