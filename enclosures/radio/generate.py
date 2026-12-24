@@ -62,6 +62,13 @@ part("body", "Caisson", """  // Outer box, cheeks excluded
   // Corner columns for the back
   sketch column_plan on xz(-26) { columns = rect(16, 13, center: [257, 89.5]) + rect(16, 13, center: [-257, 89.5]) + rect(16, 13, center: [257, -137.5]) + rect(16, 13, center: [-257, -137.5]) }
   columns = extrude(column_plan, 55, down: true)
+  // Bosses for the middle plate of the back, sloped like the flanges
+  sketch boss_plan on xz(-26) {
+    top_boss = polygon([[50, 83], [62, 83], [75, 96], [75, 97], [37, 97], [37, 96]])
+    low_boss = polygon([[50, -131], [37, -144], [37, -145], [75, -145], [75, -144], [62, -131]])
+    all_bosses = top_boss + low_boss + mirror(top_boss, across: y) + mirror(low_boss, across: y)
+  }
+  bosses = extrude(boss_plan, 55, down: true)
   // M3 heat-set inserts: 4.3 x 6 (docs/hardware/insert-m3-hangtife/specs.md)
   let joint_points = [[40, 89.5], [62, 89.5], [40, -137.5], [62, -137.5]]
   sketch insert_r on yz(100) { holes = repeat(circle(d: 4.3), at: joint_points) }
@@ -76,9 +83,9 @@ part("body", "Caisson", """  // Outer box, cheeks excluded
   clear_holes_l = cut(clear_l, depth: 8)
   sketch head_l on yz(-108) { holes = repeat(circle(d: 6.5), at: joint_points) }
   heads_l = cut(head_l, depth: 13)
-  sketch holder_plan on xz(-11.7) { holes = repeat(circle(d: 4.3), at: mirrored([[40, 89.8], [132, 89.8], [232, 89.8]], across: both)) }
+  sketch holder_plan on xz(-11.7) { holes = repeat(circle(d: 4.3), at: mirrored([[24, 89.8], [132, 89.8], [232, 89.8]], across: both)) }
   holder_inserts = cut(holder_plan, depth: 6.1)
-  sketch back_plan on xz(-75) { holes = repeat(circle(d: 4.3), at: mirrored([[96, 89.5], [104, 89.5], [257, 89.5], [96, -137.5], [104, -137.5], [257, -137.5]], across: y)) }
+  sketch back_plan on xz(-75) { holes = repeat(circle(d: 4.3), at: mirrored([[56, 89.5], [96, 89.5], [104, 89.5], [257, 89.5], [56, -137.5], [96, -137.5], [104, -137.5], [257, -137.5]], across: y)) }
   back_inserts = cut(back_plan, depth: 6.1)
   // Cheeks are screwed from inside
   sketch cheek_plan on yz(271) { holes = repeat(circle(d: 3.4), at: [[35, 45], [65, 45], [35, -95], [65, -95]]) }
@@ -97,7 +104,8 @@ part("body", "Caisson", """  // Outer box, cheeks excluded
   frame print_bed = place(origin: [[-270, 100, 100, 270][seg], 40, [-24, 92, -120, -24][seg]], z: [[-1, 1, 1, 1][seg], 0, 0])
 """, CREAM, params=SEG.replace("0..2", "0..3").replace("gauche, milieu, droite", "gauche, haut, bas, droite"))
 
-part("holder", "Porte-panneaux", """  // Holds the two panels of one column by their corner inserts
+part("holder", "Porte-panneaux", """  // Two halves cut at x = 0, in the middle of the centre panels: each half is in one piece across a joint
+  // between panels (x = 80) and a joint of the box (x = 100), and is screwed on both sides of them
   sketch plate_plan on xz(-17.7) {
     tabs = rect(42, 20, center: [100, 90])
     notches = tabs + mirror(tabs, across: y) + mirror(tabs, across: x) + mirror(mirror(tabs, across: x), across: y)
@@ -111,25 +119,25 @@ part("holder", "Porte-panneaux", """  // Holds the two panels of one column by t
   plate = extrude(plate_plan, 4, down: true)
   sketch panel_plan on xz(-17.7) { holes = repeat(circle(d: 3.4), at: mirrored([[63.3, 72.3], [63.3, 7.3], [96.7, 72.3], [96.7, 7.3], [223.3, 72.3], [223.3, 7.3]], across: both)) }
   panel_holes = cut(panel_plan, depth: 5)
-  sketch body_plan on xz(-17.7) { holes = repeat(circle(d: 3.4), at: mirrored([[40, 89.8], [132, 89.8], [232, 89.8]], across: both)) }
+  sketch body_plan on xz(-17.7) { holes = repeat(circle(d: 3.4), at: mirrored([[24, 89.8], [132, 89.8], [232, 89.8]], across: both)) }
   body_holes = cut(body_plan, depth: 5)
-""" + keep("[-250, -79.85, 80.15]", "[-80.15, 79.85, 250]") + """  frame print_bed = place(origin: [[-160, 0, 160][seg], 21.7, 0], z: [0, 1, 0])
-""", DARK, made="print(walls: 4, infill: 40)", params=SEG)
+""" + keep("[-250, 0.15]", "[-0.15, 250]") + """  frame print_bed = place(origin: [[-120, 120][seg], 21.7, 0], z: [0, 1, 0])
+""", DARK, made="print(walls: 4, infill: 40)", params=SEG.replace("0..2", "0..1").replace("gauche, milieu, droite", "gauche ou droite"))
 
-part("back", "Fond", """  // Closes the box, flush with its rear edge
+part("back", "Fond", """  // Closes the box, flush with its rear edge. Cut at x = 68, so that the side plates tie the joints of the box (x = 100)
   sketch plate_plan on xz(-81) { plate = rect(527.4, 237.4, center: [0, -24]) }
   plate = extrude(plate_plan, 4, down: true)
-  sketch screw_plan on xz(-81) { holes = repeat(circle(d: 3.4), at: mirrored([[96, 89.5], [104, 89.5], [257, 89.5], [96, -137.5], [104, -137.5], [257, -137.5]], across: y)) }
+  sketch screw_plan on xz(-81) { holes = repeat(circle(d: 3.4), at: mirrored([[56, 89.5], [96, 89.5], [104, 89.5], [257, 89.5], [56, -137.5], [96, -137.5], [104, -137.5], [257, -137.5]], across: y)) }
   screws = cut(screw_plan, depth: 5)
   // Air enters low and leaves high
   sketch vent_plan on xz(-81) {
-    vents = repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-230, 55], to: [-126, 55], count: 14)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-72, 55], to: [72, 55], count: 19)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [126, 55], to: [230, 55], count: 14)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-230, -95], to: [-126, -95], count: 14)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-72, -95], to: [72, -95], count: 19))
+    vents = repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-230, 55], to: [-94, 55], count: 18)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-48, 55], to: [48, 55], count: 13)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [94, 55], to: [230, 55], count: 18)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-230, -95], to: [-94, -95], count: 18)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [-48, -95], to: [48, -95], count: 13)) + repeat(slot(from: [0, -14], to: [0, 14], width: 4), at: row(from: [94, -95], to: [126, -95], count: 5))
   }
   vents = cut(vent_plan, depth: 5)
   // LP-16 power inlet and its 5 x 20 fuse holder
   sketch power_plan on xz(-81) { holes = circle(d: 16.5, center: [200, -95]) + repeat(circle(d: 3.4), at: grid(center: [200, -95], count: [2, 2], step: [20, 20])) + circle(d: 11.5, center: [150, -95]) }
   power = cut(power_plan, depth: 5)
-""" + keep("[-280, -99.9, 100.1]", "[-100.1, 99.9, 280]") + """  frame print_bed = place(origin: [[-180, 0, 180][seg], 85, -24], z: [0, 1, 0])
+""" + keep("[-280, -67.9, 68.1]", "[-68.1, 67.9, 280]") + """  frame print_bed = place(origin: [[-180, 0, 180][seg], 85, -24], z: [0, 1, 0])
 """, DARK, params=SEG)
 
 part("cheek", "Joue", """  // Screwed from inside the box: no screw shows
@@ -260,8 +268,8 @@ def add(alias, file, extra="", at=None):
     joints.append(f"  joint {alias}_joint = fixed({alias + '_place' if at else 'body_bottom.o'}, {alias}.o, same_way: true)\n")
 add("body_bottom", "body", ", seg: 2")
 for n, i in (("left", 0), ("top", 1), ("right", 3)): add(f"body_{n}", "body", f", seg: {i}")
-for f in ("holder", "back"):
-    for i, n in enumerate(("left", "middle", "right")):
+for f, names in (("holder", ("left", "right")), ("back", ("left", "middle", "right"))):
+    for i, n in enumerate(names):
         add(f"{f}_{n}", f, f", seg: {i}")
 add("cheek_right", "cheek"); add("cheek_left", "cheek", ", mirror: yz")
 add("trim_right", "trim", ", side: 1"); add("trim_left", "trim", ", side: -1")

@@ -20,10 +20,10 @@ GROUPS = {
     "legs": ({n: (0, 0, -110) for n in ("leg_fl", "leg_fr", "leg_bl", "leg_br")}, WOOD, ["Pieds", "Quatre pieds inclinés, vissés sous le caisson."], ["Legs", "Four splayed legs, screwed under the box."]),
     "screen": ({n: (0, 55, 0) for n in ("acrylic", "lit_digits", "lit_low", "lit_mid", "lit_high")}, ("0c0d0f", .15, 0), ["Écran", "Plaque d'acrylique fumé de 488 × 168 × 3 mm. L'affichage est un exemple."], ["Screen", "Smoked acrylic sheet, 488 × 168 × 3 mm. The display is an example."]),
     "panels": ({"panels": (0, 105, 0)}, ("1b1d20", .6, 0), ["Panneaux LED", "Six panneaux HUB75 P2,5 de 64 × 32 pixels (forme simplifiée)."], ["LED panels", "Six HUB75 P2.5 panels, 64 × 32 pixels each (simplified shape)."]),
-    "holders": ({n: (0, 150, 0) for n in ("holder_left", "holder_middle", "holder_right")}, DARK, ["Porte-panneaux", "Trois plaques qui tiennent les panneaux dans le caisson."], ["Panel holders", "Three plates that hold the panels in the box."]),
+    "holders": ({n: (0, 150, 0) for n in ("holder_left", "holder_right")}, DARK, ["Porte-panneaux", "Deux plaques qui tiennent les panneaux. Chacune passe d'un seul tenant sur un joint de panneaux et un joint du caisson."], ["Panel holders", "Two plates that hold the panels. Each one runs unbroken across a panel joint and a box joint."]),
     "controller": ({"controller": (0, 190, 0)}, ("1f6b46", .6, 0), ["Contrôleur", "Carte Waveshare ESP32-S3 (forme simplifiée)."], ["Controller", "Waveshare ESP32-S3 board (simplified shape)."]),
     "speaker": ({"speaker": (0, 105, 0)}, ("26282b", .7, 0), ["Haut-parleur", "Haut-parleur de 45 × 100 mm, vissé derrière la grille (forme simplifiée)."], ["Speaker", "45 × 100 mm speaker, screwed behind the grille (simplified shape)."]),
-    "back": ({n: (0, 240, 0) for n in ("back_left", "back_middle", "back_right")}, DARK, ["Fond", "Trois plaques vissées, avec les aérations, l'embase LP-16 et le porte-fusible."], ["Back", "Three screwed plates, with the vents, the LP-16 inlet and the fuse holder."]),
+    "back": ({n: (0, 240, 0) for n in ("back_left", "back_middle", "back_right")}, DARK, ["Fond", "Trois plaques vissées, décalées des joints du caisson, avec les aérations, l'embase LP-16 et le porte-fusible."], ["Back", "Three screwed plates, offset from the joints of the box, with the vents, the LP-16 inlet and the fuse holder."]),
 }
 EDGES = {"grille", "box", "cheeks", "holders", "back", "panels"}
 LIT = {"lit_digits": "ffa63d", "lit_low": "4fd35a", "lit_mid": "e6cf45", "lit_high": "ff5a3c"}

@@ -20,7 +20,7 @@ Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichie
 | Pièce | Morceaux | Matière |
 |---|---|---|
 | Caisson | 4 (gauche, haut, bas, droite) | PETG crème |
-| Porte-panneaux | 3 | PETG foncé |
+| Porte-panneaux | 2 | PETG foncé |
 | Fond | 3 | PETG foncé |
 | Grille | 2 | PETG crème |
 | Nom « Megazillo » en cursive | 1 | PLA aspect laiton |
@@ -28,11 +28,13 @@ Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichie
 | Pieds | 4 | PLA aspect bois |
 | Filet, boutons | 2 + 2 | PLA aspect laiton |
 
-Visserie : 56 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 52 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
+Visserie : 60 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 56 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
+
+Joints décalés : les panneaux se touchent à x = ±80 mm, le caisson est coupé à ±100, les porte-panneaux à 0 et le fond à ±68. Une pièce vissée passe donc d'un seul tenant sur chaque joint des panneaux et du caisson.
 
 Montage : assembler le caisson par l'intérieur, poser l'acrylique puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent ; le nom se colle sur la moitié pleine de la grille. Son tracé (`radio/name.svg`) vient de la police [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), lettres reliées.
 
-Vérifié en CAO : aucune collision, parois d'au moins 1,6 mm sur le caisson, les porte-panneaux et la grille, et aucun support nécessaire pour les pièces contrôlées, dans la position donnée. À essayer d'abord sur de petites épreuves : trous d'inserts, perçage des boutons (axe en D de 6 mm), filet du porte-fusible, colonnes du haut-parleur.
+Vérifié en CAO : aucune collision, parois d'au moins 1,6 mm sur le caisson, les porte-panneaux et la grille, et aucun support nécessaire pour les pièces, dans la position donnée. La solidité n'a pas été calculée. À essayer d'abord sur de petites épreuves : trous d'inserts, perçage des boutons (axe en D de 6 mm), filet du porte-fusible, colonnes du haut-parleur.
 
 Pas résolu : les supports des WAGO, et les deux boutons. Le contrôleur n'a que deux broches libres : des encodeurs demandent une carte I²C ou un second ESP.
 
