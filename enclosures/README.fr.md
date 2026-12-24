@@ -11,6 +11,8 @@ Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm)
 
 ## Radio
 
+Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichiers dans `radio/page/`, adaptés de `design/mockup/`). Pour la mettre à jour : exporter un STL par corps depuis l'outil de CAO, lancer `radio/page/build_glb.py` dans Blender, committer, puis `git subtree push --prefix enclosures/radio/page origin gh-pages`.
+
 ![Radio](radio/preview.png)
 
 576 × 300 × 122 mm avec les pieds et les boutons. Les cotes des panneaux, de l'acrylique, du contrôleur et des inserts viennent des documents et de l'export Fusion de ce dépôt.

@@ -11,6 +11,8 @@ Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). This fol
 
 ## Radio
 
+3D page, assembled or exploded: https://zilliq11.github.io/megazillo/ (files in `radio/page/`, adapted from `design/mockup/`). To update it: export one STL per body from the CAD tool, run `radio/page/build_glb.py` in Blender, commit, then `git subtree push --prefix enclosures/radio/page origin gh-pages`.
+
 ![Radio](radio/preview.png)
 
 576 × 300 × 122 mm with the legs and knobs. Sizes of the panels, acrylic, controller and inserts come from the documents and the Fusion export of this repository.
