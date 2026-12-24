@@ -21,14 +21,14 @@ Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm)
 | Porte-panneaux | 3 | PETG foncé |
 | Fond | 3 | PETG foncé |
 | Grille | 2 | PETG crème |
-| Plaque MEGAZILLO | 1 (plaque + lettres) | PLA foncé et PLA aspect laiton, impression en deux couleurs |
+| Nom « Megazillo » en cursive | 1 | PLA aspect laiton |
 | Joues | 2 | PLA aspect bois, ou chêne de 18 mm |
 | Pieds | 4 | PLA aspect bois |
 | Filet, boutons | 2 + 2 | PLA aspect laiton |
 
 Visserie : 56 inserts à chaud M3 × 5 × 4 ; vis M3 : 8 de 12 mm (jonctions du caisson), 20 de 10 mm (joues, pieds), 52 de 8 mm (panneaux, porte-panneaux, fond, haut-parleur) ; acrylique 488 × 168 × 3 ; embase LP-16 et porte-fusible 5 × 20 à l'arrière.
 
-Montage : assembler le caisson par l'intérieur, poser l'acrylique puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent ; la plaque se colle par l'arrière de la grille.
+Montage : assembler le caisson par l'intérieur, poser l'acrylique puis les panneaux par l'arrière, visser les porte-panneaux, câbler, fermer. La grille et le filet se collent ; le nom se colle sur la moitié pleine de la grille. Son tracé (`radio/name.svg`) vient de la police [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), lettres reliées.
 
 Vérifié en CAO : aucune collision, parois d'au moins 1,6 mm sur le caisson, les porte-panneaux et la grille, et aucun support nécessaire pour les pièces contrôlées, dans la position donnée. À essayer d'abord sur de petites épreuves : trous d'inserts, perçage des boutons (axe en D de 6 mm), filet du porte-fusible, colonnes du haut-parleur.
 

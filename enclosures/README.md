@@ -21,14 +21,14 @@ Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). This fol
 | Panel holders | 3 | dark PETG |
 | Back | 3 | dark PETG |
 | Grille | 2 | cream PETG |
-| MEGAZILLO nameplate | 1 (plate + letters) | dark and brass-look PLA, two-color print |
+| "Megazillo" script name | 1 | brass-look PLA |
 | Cheeks | 2 | wood-look PLA, or 18 mm oak |
 | Legs | 4 | wood-look PLA |
 | Trim, knobs | 2 + 2 | brass-look PLA |
 
 Hardware: 56 M3 × 5 × 4 heat-set inserts; M3 screws: 8 × 12 mm (box joints), 20 × 10 mm (cheeks, legs), 52 × 8 mm (panels, holders, back, speaker); acrylic 488 × 168 × 3; LP-16 inlet and 5 × 20 fuse holder at the back.
 
-Assembly: join the box from inside, put the acrylic then the panels in from the back, screw the holders, wire, close. Grille and trim are glued; the nameplate is glued from behind the grille.
+Assembly: join the box from inside, put the acrylic then the panels in from the back, screw the holders, wire, close. Grille and trim are glued; the script name is glued on the plain half of the grille. Its outlines (`radio/name.svg`) come from the font [Damion](https://github.com/googlefonts/damionFont) (SIL Open Font License), with the letters joined.
 
 Checked in CAD: no overlap, walls of at least 1.6 mm on the box, holders and grille, and no support needed for the pieces that were checked, in their given position. To check on test prints first: insert holes, knob bore (6 mm D shaft), fuse holder thread, speaker columns.
 

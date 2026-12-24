@@ -163,9 +163,6 @@ part("grille", "Grille", """  param half: count = 0 in 0..1 "Moitié (gauche ou 
   rim = loft([rim_front, rim_rear])
   sketch slot_plan on xz(4) { slots = repeat(slot(from: [0, -12], to: [0, 12], width: 4), at: row(from: [-235, -119], to: [-73, -119], count: 19)) }
   slots = cut(slot_plan, depth: 8)
-  // Opening of the nameplate, put in from behind
-  sketch name_plan on xz(4) { name = rect(136, 20, center: [7.5, -119], corner: 3) }
-  name = cut(name_plan, depth: 8)
   // Columns of the Waveshare kit speaker: ears 36 x 91, 9.5 mm behind its face (docs/enclosure.md)
   sketch column_plan on xz(-1) { columns = repeat(circle(d: 8), at: grid(center: [-160, -119], count: [2, 2], step: [91, 36])) }
   columns = extrude(column_plan, 11.5, down: true)
@@ -176,19 +173,17 @@ part("grille", "Grille", """  param half: count = 0 in 0..1 "Moitié (gauche ou 
   frame print_bed = place(origin: [[-160, 0][half], -3, -119], z: [0, -1, 0])
 """, CREAM)
 
-TWO_COLORS = "print(walls: 3, infill: 20, multicolor: true)"
-part("nameplate", "Plaque Megazillo", """  // Fills the opening of the grille; the flange is glued behind it, so no screw shows
-  sketch flange_plan on xz(-3) { flange = rect(143, 27, center: [7.5, -119], corner: 3) }
-  flange = extrude(flange_plan, 2, down: true)
-  sketch plate_plan on xz(-3) { plate = rect(135.4, 19.4, center: [7.5, -119], corner: 2.7) }
-  plate = extrude(plate_plan, 6)
-  frame print_bed = place(origin: [7.5, 5, -119], z: [0, 1, 0])
-""", DARK, "PLA", TWO_COLORS)
-
-part("letters", "Lettres MEGAZILLO", """  // Raised letters, printed in one go with the nameplate, in a second color
-  sketch name_plan on xz(3) { name = text("MEGAZILLO", height: 13, font: bold, at: [7.5, -125.5], align: center) }
-  name = extrude(name_plan, 1.2)
-""", BRASS, "PLA", TWO_COLORS)
+part("name", "Nom Megazillo", """  // Script name glued on the plain half of the grille, after the Emerson 653 radio (about 1950)
+  // Outlines of the font Damion (SIL Open Font License), letters joined
+  sketch name_plan on xz(3) { name = import("name.svg", height: 27, at: [7.5, -119]) }
+  name = extrude(name_plan, 2)
+  // Thin links at the back hold the M and the dot of the i, hardly seen from the front
+  sketch link_plan on xz(3) { links = stroke([[-24.6, -123.8], [-20.0, -123.8]], width: 1.8) + stroke([[27.1, -116.4], [29.0, -112.8]], width: 1.8) }
+  links = extrude(link_plan, 1)
+  frame print_bed = place(origin: [7.5, -3, -119], z: [0, 1, 0])
+""", BRASS, "PLA", "print(walls: 3, infill: 100)")
+# The page reads an imported drawing as name.svg.txt; the CAD tool lists it in manifest.txt (--import)
+(OUT / "name.svg.txt").write_text((pathlib.Path(__file__).parent / "name.svg").read_text())
 
 part("knob", "Bouton rotatif", """  // Fits a 6 mm D shaft (EC11 encoder); try the bore on a test print
   sketch knob_plan on xy { disc = circle(d: 36) - spin(circle(d: 3, center: [18.4, 0]), count: 30) }
@@ -271,7 +266,7 @@ for f in ("holder", "back"):
 add("cheek_right", "cheek"); add("cheek_left", "cheek", ", mirror: yz")
 add("trim_right", "trim", ", side: 1"); add("trim_left", "trim", ", side: -1")
 add("grille_left", "grille", ", half: 0"); add("grille_right", "grille", ", half: 1")
-add("nameplate", "nameplate"); add("letters", "letters")
+add("name", "name")
 for a, x in (("knob_a", 150), ("knob_b", 215)): add(a, "knob", "", f"place(origin: [{x}, -3.5, {LIFT - 119}], z: [0, -1, 0])")
 for a, x, y, dx, dy in (("leg_fl", -235, 20, -14, -24), ("leg_fr", 235, 20, 14, -24), ("leg_bl", -235, 62, -14, 24), ("leg_br", 235, 62, 14, 24)):
     add(a, "leg", f", dx: {dx}, dy: {dy}", f"place(origin: [{x}, {y}, {LIFT - 148}], z: [0, 0, 1])")
