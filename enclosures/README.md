@@ -2,7 +2,7 @@
 
 # Other enclosures for Megazillo
 
-Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). This folder exists only in this fork; the original enclosure is unchanged (`docs/enclosure.md`).
+Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). They are contributed by [Zilliq11](https://github.com/Zilliq11) and independent of the main enclosure, which is described in `docs/enclosure.md`.
 
 - `concepts/`: six style mock-ups, not printable as they are.
 - `radio/`: the 1960s radio, cut into parts for a 250 mm print bed. **Nothing has been printed or assembled yet.**
@@ -11,7 +11,7 @@ Enclosure ideas around the same screen (6 HUB75 panels, 480 × 160 mm). This fol
 
 ## Radio
 
-3D page, assembled or exploded: https://zilliq11.github.io/megazillo/ (files in `radio/page/`, adapted from `design/mockup/`). To update it: export one STL per body from the CAD tool, run `radio/page/build_glb.py` in Blender, commit, then `git subtree push --prefix enclosures/radio/page origin gh-pages`.
+3D page, assembled or exploded: https://zilliq11.github.io/megazillo/ (files in `radio/page/`, adapted from `design/mockup/`). It is served by the `gh-pages` branch of the [Zilliq11/megazillo](https://github.com/Zilliq11/megazillo) fork. To update it there: export one STL per body from the CAD tool, run `radio/page/build_glb.py` in Blender, commit, then `git subtree push --prefix enclosures/radio/page origin gh-pages`.
 
 ![Radio](radio/preview.png)
 

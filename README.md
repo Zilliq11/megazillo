@@ -73,6 +73,7 @@ Only `firmware/devices/radar-test.yaml` stays here: a standalone test of the LD6
 docs/            studies, hardware sheets (docs/hardware/*), presence radar, optional features; docs/fr: French
 design/          Fusion scripts of the enclosure (design/fusion), Blender mockup and 3D page derived from it, animations
 print/           print files (3MF) and their recipes or generators
+enclosures/      other enclosures for the same screen: 1960s radio, style mock-ups
 firmware/        README.md (where the firmware lives), devices/radar-test.yaml: standalone radar test
 media/           animation GIFs, ignored by git
 ```
@@ -83,6 +84,7 @@ media/           animation GIFs, ignored by git
 |---|---|
 | `docs/feasibility-study.md` | the study: controller, memory, fps, panels, power, enclosure |
 | `docs/enclosure.md` | **technical description of the enclosure**: dimensions, parts, joints, back cover, side plates, wall mounting, hardware, assembly, files |
+| `enclosures/README.md` | other enclosures for the same screen: a 1960s radio with its print files, six style mock-ups |
 | `docs/optional-features.md` | optional features: sensors on a secondary ESP, LD6004 presence radar |
 | `docs/presence-radar-test.md` | test of the LD6004 presence radar |
 | `docs/hardware/waveshare-esp32-s3-rgb-matrix/specs.md` | the controller: module, HUB75 pinout, power, dimensions |
@@ -91,7 +93,7 @@ media/           animation GIFs, ignored by git
 | `docs/hardware/insert-m3-hangtife/specs.md` | Hangtife M3 heat-set inserts: hole rule for their seats |
 | `docs/hardware/fuse-holder-5x20/specs.md` | 5 × 20 panel fuse holder of the fuse side plate |
 
-Each document has its French version under `docs/fr/`, same path. Each `docs/hardware/*/sources/` folder has a `README.md` listing the original documents (schematics, drawings, 3D
+Each document in `docs/` has its French version under `docs/fr/`, same path. Each `docs/hardware/*/sources/` folder has a `README.md` listing the original documents (schematics, drawings, 3D
 models, pages) with the URL of each one; the documents themselves are third-party and not in this repository.
 
 ## Design

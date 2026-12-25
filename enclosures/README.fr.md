@@ -2,7 +2,7 @@
 
 # D'autres boîtiers pour Megazillo
 
-Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm). Ce dossier n'existe que dans ce fork ; le boîtier d'origine n'est pas modifié (`docs/fr/enclosure.md`).
+Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm). Proposées par [Zilliq11](https://github.com/Zilliq11), elles sont indépendantes du boîtier principal, décrit dans `docs/fr/enclosure.md`.
 
 - `concepts/` : six maquettes de style, pas imprimables telles quelles.
 - `radio/` : la radio des années 60, découpée en pièces pour un plateau de 250 mm. **Rien n'a encore été imprimé ni monté.**
@@ -11,7 +11,7 @@ Des idées de boîtiers autour du même écran (6 panneaux HUB75, 480 × 160 mm)
 
 ## Radio
 
-Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichiers dans `radio/page/`, adaptés de `design/mockup/`). Pour la mettre à jour : exporter un STL par corps depuis l'outil de CAO, lancer `radio/page/build_glb.py` dans Blender, committer, puis `git subtree push --prefix enclosures/radio/page origin gh-pages`.
+Page 3D, assemblée ou éclatée : https://zilliq11.github.io/megazillo/ (fichiers dans `radio/page/`, adaptés de `design/mockup/`). Elle est servie par la branche `gh-pages` du fork [Zilliq11/megazillo](https://github.com/Zilliq11/megazillo). Pour l'y mettre à jour : exporter un STL par corps depuis l'outil de CAO, lancer `radio/page/build_glb.py` dans Blender, committer, puis `git subtree push --prefix enclosures/radio/page origin gh-pages`.
 
 ![Radio](radio/preview.png)
 

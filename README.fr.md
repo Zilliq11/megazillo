@@ -73,6 +73,7 @@ Ici ne reste que `firmware/devices/radar-test.yaml`, essai autonome du radar LD6
 docs/            documents en anglais ; docs/fr : leur version française (études, fiches matériel, radar…)
 design/          scripts Fusion du boîtier (design/fusion), maquette Blender et page 3D qui en dérivent, animations
 print/           fichiers d'impression (3MF) et leurs recettes ou générateurs
+enclosures/      autres boîtiers pour le même écran : radio des années 60, maquettes de style
 firmware/        README.fr.md (où est le firmware), devices/radar-test.yaml : essai autonome du radar
 media/           GIF des animations, ignorés par git
 ```
@@ -83,6 +84,7 @@ media/           GIF des animations, ignorés par git
 |---|---|
 | `docs/fr/feasibility-study.md` | l'étude : contrôleur, mémoire, fps, panneaux, alimentation, boîtier |
 | `docs/fr/enclosure.md` | **description technique du boîtier** : cotes, pièces, jonctions, fond, flancs, fixation murale, visserie, montage, fichiers |
+| `enclosures/README.fr.md` | autres boîtiers pour le même écran : une radio des années 60 avec ses fichiers d'impression, six maquettes de style |
 | `docs/fr/optional-features.md` | fonctions optionnelles : capteurs sur un ESP secondaire, radar de présence LD6004 |
 | `docs/fr/presence-radar-test.md` | essai du radar de présence LD6004 |
 | `docs/fr/hardware/waveshare-esp32-s3-rgb-matrix/specs.md` | le contrôleur : module, brochage HUB75, alimentation, cotes |
@@ -91,7 +93,7 @@ media/           GIF des animations, ignorés par git
 | `docs/fr/hardware/insert-m3-hangtife/specs.md` | inserts à chaud M3 Hangtife : règle de perçage des logements |
 | `docs/fr/hardware/fuse-holder-5x20/specs.md` | porte-fusible de panneau 5 × 20 de la plaque de flanc à fusible |
 
-Chaque document a sa version anglaise dans `docs/`, même chemin sans `fr/`. Chaque dossier `docs/hardware/*/sources/` a un `README.md` qui liste les documents d'origine (schémas, plans, modèles
+Chaque document de `docs/fr/` a sa version anglaise dans `docs/`, même chemin sans `fr/`. Chaque dossier `docs/hardware/*/sources/` a un `README.md` qui liste les documents d'origine (schémas, plans, modèles
 3D, pages) avec l'URL de chacun ; ces documents de tiers ne sont pas dans ce dépôt.
 
 ## Conception
